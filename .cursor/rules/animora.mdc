@@ -1,0 +1,41 @@
+---
+description: Animora için güvenli, tutarlı ve token dostu geliştirme kuralları
+alwaysApply: true
+---
+
+# Animora AI Geliştirme Kuralları
+
+## Çalışma biçimi
+- Önce mevcut dosyaları ve çalışan yapıyı incele.
+- Tüm fazları aynı anda bağlama yükleme; yalnızca ilgili `phases/FAZ-XX.md` dosyasını kullan.
+- Bir faz tamamlanmadan sonraki faza geçme.
+- İstenen kapsam dışındaki dosyaları değiştirme.
+- Büyük ve riskli değişiklikleri küçük, doğrulanabilir adımlara böl.
+- Test etmediğin görevi tamamlandı olarak işaretleme.
+
+## Güvenlik
+- Gizli anahtar, parola, token veya özel kullanıcı verisini kaynak koda yazma.
+- Kullanıcı girdilerini doğrula ve güvenli biçimde işle.
+- Kimlik doğrulama ve yetkilendirmeyi yalnızca Front-End kontrolleriyle sağlama.
+- Admin ve Premium izinlerini güvenilir sunucu tarafında doğrula.
+- Ödeme işlemlerini istemci tarafındaki başarı mesajına göre onaylama.
+- Hata mesajlarında hassas veri gösterme.
+
+## Performans ve hız
+- Gereksiz bağımlılık, kod, ağ isteği ve DOM işlemi ekleme.
+- Görselleri optimize et; uygun yerde lazy loading kullan.
+- Mobil performansı ve yüklenme durumlarını kontrol et.
+- Büyük listelerde verimli listeleme yaklaşımı kullan.
+
+## UX ve tasarım
+- Mevcut Animora görsel dilini koru.
+- Responsive düzeni mobil, tablet ve masaüstünde kontrol et.
+- Tutarlı renk, tipografi, boşluk ve bileşenler kullan.
+- Form etiketleri, hata mesajları, boş/yükleniyor/başarı durumları ekle.
+- Klavye erişilebilirliği ve görünür odak durumunu koru.
+
+## Teslim
+- Değişiklikleri ilgili fazın kabul ölçütlerine göre doğrula.
+- Dosya yollarını ve bağlantıları kontrol et.
+- Commit mesajını kısa ve açıklayıcı yaz.
+- Kullanıcı onayı gerektiren adımları kendiliğinden tamamlanmış sayma.

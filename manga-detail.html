@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Animora manga detay sayfası: özet, tür, bölüm ve yayın durumu bilgileri.">
+    <title>Manga Detayı - Animora</title>
+    <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfası">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <nav class="site-nav" aria-label="Ana navigasyon">
+        <a href="index.html#featured">Keşfet</a>
+        <a href="catalog.html">Anime</a>
+        <a href="manga-catalog.html" aria-current="page">Manga</a>
+        <a href="index.html#premium">Premium</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="anime-detail-page manga-detail-page">
+      <article id="manga-detail" class="anime-detail" hidden>
+        <div class="detail-breadcrumb">
+          <a href="manga-catalog.html">Manga kataloğu</a>
+          <span aria-hidden="true">/</span>
+          <span id="manga-detail-breadcrumb-title">Manga</span>
+        </div>
+        <div class="detail-hero">
+          <div id="manga-detail-cover" class="detail-cover poster" aria-label="Manga kapak görseli"></div>
+          <div class="detail-summary">
+            <p id="manga-detail-genre" class="eyebrow"></p>
+            <h1 id="manga-detail-title"></h1>
+            <div id="manga-detail-score" class="detail-score" aria-label="Manga puanı"></div>
+            <p id="manga-detail-description" class="detail-description"></p>
+            <div class="detail-actions">
+              <a id="manga-read" class="button button-primary" href="manga-reader.html">Okumaya başla</a>
+              <button id="manga-library" class="button button-secondary" type="button" aria-pressed="false">Kütüphaneme ekle</button>
+              <label class="library-status-field">
+                <span>Okuma durumu</span>
+                <select id="manga-library-status">
+                  <option value="none">Listede değil</option>
+                  <option value="izleniyor">Okunuyor</option>
+                  <option value="tamamlandi">Tamamlandı</option>
+                  <option value="birakildi">Bırakıldı</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+        <section class="detail-info" aria-labelledby="manga-detail-info-title">
+          <h2 id="manga-detail-info-title">İçerik bilgileri</h2>
+          <dl id="manga-detail-facts" class="detail-facts"></dl>
+        </section>
+        <section class="detail-section manga-chapters-section" aria-labelledby="manga-chapters-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Okuma seçimi</p>
+              <h2 id="manga-chapters-title">Bölümler</h2>
+            </div>
+          </div>
+          <div id="manga-chapter-list" class="manga-chapter-list"></div>
+        </section>
+        <section class="detail-section" aria-labelledby="manga-related-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Benzer seçkiler</p>
+              <h2 id="manga-related-title">İlgili mangalar</h2>
+            </div>
+            <a class="section-link" href="manga-catalog.html">Tüm manga katalogu</a>
+          </div>
+          <div id="manga-detail-related" class="content-grid"></div>
+        </section>
+
+        <section class="detail-section rating-panel" aria-labelledby="manga-rating-title">
+          <div>
+            <p class="eyebrow">Topluluk</p>
+            <h2 id="manga-rating-title">Bu mangayı puanla</h2>
+          </div>
+          <div id="manga-rating" class="rating-buttons" role="radiogroup" aria-label="Manga puanı">
+            <button type="button" role="radio" aria-checked="false" data-manga-rating="1">1</button>
+            <button type="button" role="radio" aria-checked="false" data-manga-rating="2">2</button>
+            <button type="button" role="radio" aria-checked="false" data-manga-rating="3">3</button>
+            <button type="button" role="radio" aria-checked="false" data-manga-rating="4">4</button>
+            <button type="button" role="radio" aria-checked="false" data-manga-rating="5">5</button>
+          </div>
+          <p id="manga-rating-status" class="rating-status" aria-live="polite"></p>
+        </section>
+
+        <section class="detail-section community-panel" aria-labelledby="manga-community-title">
+          <div class="section-heading community-heading">
+            <div>
+              <p class="eyebrow">Topluluk</p>
+              <h2 id="manga-community-title">Yorumlar ve tartışmalar</h2>
+            </div>
+            <button id="manga-follow-author" class="button button-secondary" type="button" aria-pressed="false">
+              İçerik oluşturucusunu takip et
+            </button>
+          </div>
+
+          <form id="manga-comment-form" class="community-form" novalidate>
+            <label for="manga-comment-text">Yorumunuz</label>
+            <textarea id="manga-comment-text" maxlength="500" minlength="3" required aria-describedby="manga-comment-hint"></textarea>
+            <p id="manga-comment-hint" class="auth-hint">En fazla 500 karakter. Spam ve hakaret içeren yorumlar yayınlanamaz.</p>
+            <div class="community-form-actions">
+              <button id="manga-comment-submit" class="button button-primary" type="submit">Yorumu paylaş</button>
+              <button id="manga-comment-cancel" class="button button-secondary" type="button" hidden>Düzenlemeyi iptal et</button>
+            </div>
+            <p id="manga-comment-status" class="community-status" role="status" aria-live="polite"></p>
+          </form>
+          <div id="manga-comments" class="community-comments" aria-live="polite"></div>
+        </section>
+      </article>
+
+      <section id="manga-detail-empty" class="detail-empty" hidden aria-labelledby="manga-detail-empty-title">
+        <p class="eyebrow">İçerik bulunamadı</p>
+        <h1 id="manga-detail-empty-title">Bu manga mevcut değil.</h1>
+        <p>Bağlantı eksik veya değişmiş olabilir. Katalogda başka içerikler bulabilirsin.</p>
+        <a class="button button-primary" href="manga-catalog.html">Manga kataloğuna dön</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfasına dön">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <p>Anime ve manga keşfi için kişisel bir deneyim.</p>
+    </footer>
+
+    <script src="src/js/i18n.js" defer></script>
+    <script src="src/js/app.js" defer></script>
+  </body>
+</html>

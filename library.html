@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Animora kişisel anime ve manga kütüphanesi.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+    <title>Kütüphanem - Animora</title>
+    <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfası">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <nav class="site-nav" aria-label="Ana navigasyon">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="catalog.html">Anime</a>
+        <a href="manga-catalog.html">Manga</a>
+        <a href="library.html" aria-current="page">Kütüphanem</a>
+        <a href="auth.html">Giriş Yap</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="library-main">
+      <div id="library-loading" class="library-empty" role="status" aria-live="polite">
+        Kütüphane oturumu doğrulanıyor...
+      </div>
+
+      <section id="library-empty-auth" class="library-empty" aria-labelledby="library-auth-title" hidden>
+        <p class="eyebrow">Oturum gerekli</p>
+        <h1 id="library-auth-title">Kütüphaneni görmek için giriş yap.</h1>
+        <p>Listelerin yalnızca kendi hesabına bağlı ve cihazlara özel olarak saklanır.</p>
+        <a class="button button-primary" href="auth.html">Giriş veya kayıt</a>
+      </section>
+
+      <div id="library-shell" class="library-shell" hidden>
+        <div class="library-heading">
+          <div>
+            <p class="eyebrow">Kişisel kütüphane</p>
+            <h1>Listelerim</h1>
+          </div>
+          <a class="button button-secondary" href="profile.html">Profil</a>
+        </div>
+
+        <div class="library-tabs" role="tablist" aria-label="Kütüphane türü">
+          <button id="anime-tab" type="button" role="tab" aria-selected="true" aria-controls="library-results" data-library-type="anime">Anime</button>
+          <button id="manga-tab" type="button" role="tab" aria-selected="false" aria-controls="library-results" data-library-type="manga">Manga</button>
+        </div>
+
+        <form id="library-filters" class="library-toolbar" role="search">
+          <div class="filter-field filter-search">
+            <label for="library-search">Ara</label>
+            <input id="library-search" type="search" placeholder="Liste içinde ara">
+          </div>
+          <div class="filter-field">
+            <label for="library-status">Durum</label>
+            <select id="library-status">
+              <option value="all">Tümü</option>
+              <option value="izleniyor">İzleniyor / Okunuyor</option>
+              <option value="tamamlandi">Tamamlandı</option>
+              <option value="birakildi">Bırakıldı</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="library-sort">Sıralama</label>
+            <select id="library-sort">
+              <option value="updated">Son güncelleme</option>
+              <option value="title">Ada göre</option>
+              <option value="status">Duruma göre</option>
+            </select>
+          </div>
+        </form>
+
+        <p id="library-result-count" class="library-result-count" aria-live="polite">0 içerik</p>
+        <div id="library-results" class="library-grid" role="tabpanel" aria-labelledby="anime-tab"></div>
+        <section id="library-empty" class="library-empty" aria-labelledby="library-empty-title" hidden>
+          <h2 id="library-empty-title">Bu listede henüz içerik yok.</h2>
+          <p>Anime veya manga detay sayfasından kütüphanene ekleyebilir, durumunu güncelleyebilirsin.</p>
+          <a id="library-browse-link" class="button button-primary" href="catalog.html">İçeriklere göz at</a>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfasına dön">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <p>Kişisel anime ve manga kütüphanen.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="src/js/i18n.js" defer></script>
+    <script src="src/js/app.js" defer></script>
+  </body>
+</html>

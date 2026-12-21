@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Animora anime kataloğu: tür, sezon ve yayın durumuna göre anime keşfet.">
+    <title>Anime Kataloğu - Animora</title>
+    <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfası">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <nav class="site-nav" aria-label="Ana navigasyon">
+        <a href="index.html#featured">Keşfet</a>
+        <a href="catalog.html" aria-current="page">Anime</a>
+        <a href="manga-catalog.html">Manga</a>
+        <a href="index.html#premium">Premium</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="catalog-page">
+      <section class="catalog-hero" aria-labelledby="catalog-title">
+        <p class="eyebrow">Anime kataloğu</p>
+        <h1 id="catalog-title">Bir sonraki favorini bul.</h1>
+        <p>Tür, sezon ve yayın durumuna göre anime seçkisini incele.</p>
+      </section>
+
+      <section class="catalog-toolbar" aria-label="Anime katalog filtreleri">
+        <form id="catalog-filters" class="catalog-filter-form">
+          <div class="filter-field filter-search">
+            <label for="anime-search">Ara</label>
+            <input id="anime-search" name="search" type="search" placeholder="Anime adı ara">
+          </div>
+          <div class="filter-field">
+            <label for="genre-filter">Tür</label>
+            <select id="genre-filter" name="genre">
+              <option value="all">Tümü</option>
+              <option value="Macera">Macera</option>
+              <option value="Fantastik">Fantastik</option>
+              <option value="Spor">Spor</option>
+              <option value="Bilim kurgu">Bilim kurgu</option>
+              <option value="Aksiyon">Aksiyon</option>
+              <option value="Dram">Dram</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="season-filter">Sezon</label>
+            <select id="season-filter" name="season">
+              <option value="all">Tümü</option>
+              <option value="Güz 2026">Güz 2026</option>
+              <option value="Yaz 2026">Yaz 2026</option>
+              <option value="İlkbahar 2026">İlkbahar 2026</option>
+              <option value="Kış 2025">Kış 2025</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="status-filter">Yayın durumu</label>
+            <select id="status-filter" name="status">
+              <option value="all">Tümü</option>
+              <option value="Devam ediyor">Devam ediyor</option>
+              <option value="Tamamlandı">Tamamlandı</option>
+              <option value="Yakında">Yakında</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="anime-sort">Sırala</label>
+            <select id="anime-sort" name="sort">
+              <option value="popular">Popülerlik</option>
+              <option value="rating">Puana göre</option>
+              <option value="date">Yeni tarihe göre</option>
+              <option value="title">Başlık</option>
+            </select>
+          </div>
+        </form>
+      </section>
+
+      <section id="catalog-results" class="catalog-results" aria-labelledby="results-title" aria-busy="false">
+        <div class="section-heading catalog-results-heading">
+          <div>
+            <p class="eyebrow">Seçkiler</p>
+            <h2 id="results-title">Tüm animeler</h2>
+          </div>
+          <p id="result-count" class="result-count" aria-live="polite"></p>
+        </div>
+
+        <div id="catalog-loading" class="content-grid catalog-loading" hidden aria-label="Anime listesi yükleniyor">
+          <div class="catalog-skeleton"></div>
+          <div class="catalog-skeleton"></div>
+          <div class="catalog-skeleton"></div>
+          <div class="catalog-skeleton"></div>
+        </div>
+        <div id="catalog-grid" class="content-grid"></div>
+        <div id="catalog-empty" class="catalog-empty" hidden>
+          <h3>Sonuç bulunamadı</h3>
+          <p>Arama veya filtreleri değiştirerek yeni seçenekleri keşfet.</p>
+          <button id="clear-filters" class="button button-primary" type="button">Filtreleri temizle</button>
+        </div>
+        <nav id="catalog-pagination" class="catalog-pagination" aria-label="Anime kataloğu sayfaları"></nav>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfasına dön">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <p>Anime ve manga keşfi için kişisel bir deneyim.</p>
+    </footer>
+
+    <script src="src/js/i18n.js" defer></script>
+    <script src="src/js/app.js" defer></script>
+  </body>
+</html>

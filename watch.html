@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Animora anime izleme sayfası: bölüm seçimi, oynatıcı ve izleme ilerlemesi.">
+    <title>Bölüm İzleme - Animora</title>
+    <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfası">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <nav class="site-nav" aria-label="Ana navigasyon">
+        <a href="index.html#featured">Keşfet</a>
+        <a href="catalog.html">Anime</a>
+        <a href="manga-catalog.html">Manga</a>
+        <a href="index.html#premium">Premium</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="watch-page">
+      <div class="detail-breadcrumb">
+        <a href="catalog.html">Anime kataloğu</a>
+        <span aria-hidden="true">/</span>
+        <a id="watch-detail-link" href="catalog.html">Anime</a>
+        <span aria-hidden="true">/</span>
+        <span id="watch-breadcrumb-current">Bölüm</span>
+      </div>
+
+      <section id="watch-loading" class="watch-loading" aria-label="İzleme bilgileri yükleniyor" aria-busy="true">
+        <div class="watch-skeleton-player"></div>
+        <div class="watch-skeleton-list"></div>
+      </section>
+
+      <section id="watch-content" class="watch-layout" hidden>
+        <div class="watch-main">
+          <div class="watch-heading">
+            <p id="watch-anime-genre" class="eyebrow"></p>
+            <h1 id="watch-anime-title"></h1>
+            <p id="watch-episode-label" class="watch-episode-label"></p>
+          </div>
+
+          <div id="watch-player-wrap" class="watch-player-wrap">
+            <video
+              id="watch-player"
+              class="watch-player"
+              controls
+              preload="metadata"
+              playsinline
+              poster=""
+              aria-label="Anime bölümü video oynatıcısı"
+            >
+              <source id="watch-video-source" src="" type="video/mp4">
+              Tarayıcınız video oynatmayı desteklemiyor.
+            </video>
+            <div id="watch-player-error" class="watch-player-error" role="alert" hidden>
+              <strong>Video kaynağı kullanılamıyor.</strong>
+              <p>Bu kaynak desteklenmiyor veya bağlantı açılamadı. Başka bir bölüm seçebilir veya animeye dönebilirsin.</p>
+              <button id="watch-retry" class="button button-secondary" type="button">Tekrar dene</button>
+            </div>
+          </div>
+
+          <div class="watch-controls" aria-label="Bölüm gezinme kontrolleri">
+            <button id="watch-previous" class="button button-secondary" type="button">Önceki bölüm</button>
+            <button id="watch-next" class="button button-primary" type="button">Sonraki bölüm</button>
+          </div>
+
+          <section class="source-panel" aria-labelledby="source-title">
+            <div>
+              <p class="eyebrow">Kaynak bilgisi</p>
+              <h2 id="source-title">Lisanslı örnek kaynak</h2>
+            </div>
+            <p>
+              Bu statik demo, telif hakkı kontrolü yapılmış açık lisanslı
+              <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats" rel="noopener noreferrer" target="_blank">CC0 örnek videosunu</a>
+              örnek videosunu oynatır. Gerçek anime yayın hakları ve ilgili bölümler backend entegrasyonu ile doğrulanmalıdır.
+            </p>
+          </section>
+        </div>
+
+        <aside class="watch-sidebar" aria-label="İzleme listeleri">
+          <section class="episode-panel" aria-labelledby="episode-list-title">
+            <div class="episode-panel-heading">
+              <div>
+                <p class="eyebrow">Seçim</p>
+                <h2 id="episode-list-title">Bölümler</h2>
+              </div>
+              <span id="episode-count"></span>
+            </div>
+            <div id="episode-list" class="episode-list"></div>
+          </section>
+
+          <section class="history-panel" aria-labelledby="history-title">
+            <div class="history-heading">
+              <h2 id="history-title">İzleme geçmişi</h2>
+              <button id="history-clear" class="text-button" type="button">Temizle</button>
+            </div>
+            <ul id="watch-history" class="watch-history" aria-live="polite"></ul>
+          </section>
+        </aside>
+      </section>
+
+      <section id="watch-empty" class="watch-empty" hidden aria-labelledby="watch-empty-title">
+        <p class="eyebrow">İzleme kullanılamıyor</p>
+        <h1 id="watch-empty-title">Bu bölüm erişilebilir değil.</h1>
+        <p id="watch-empty-copy">Anime bulunamadı veya yayınlanmamış olabilir.</p>
+        <a class="button button-primary" href="catalog.html">Kataloğa dön</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfasına dön">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <p>Anime ve manga keşfi için kişisel bir deneyim.</p>
+    </footer>
+
+    <script src="src/js/i18n.js" defer></script>
+    <script src="src/js/app.js" defer></script>
+  </body>
+</html>

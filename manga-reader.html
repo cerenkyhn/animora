@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Animora manga okuyucu: bölüm seçimi, sayfa gezinme ve okuma ilerlemesi.">
+    <title>Manga Okuyucu - Animora</title>
+    <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfası">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <nav class="site-nav" aria-label="Ana navigasyon">
+        <a href="index.html#featured">Keşfet</a>
+        <a href="catalog.html">Anime</a>
+        <a href="manga-catalog.html" aria-current="page">Manga</a>
+        <a href="index.html#premium">Premium</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="manga-reader-page">
+      <div class="detail-breadcrumb">
+        <a href="manga-catalog.html">Manga kataloğu</a>
+        <span aria-hidden="true">/</span>
+        <a id="manga-reader-detail-link" href="manga-catalog.html">Manga</a>
+        <span aria-hidden="true">/</span>
+        <span id="manga-reader-breadcrumb-current">Okuyucu</span>
+      </div>
+
+      <section id="manga-reader-loading" class="watch-loading" aria-label="Manga bölümü yükleniyor" aria-busy="true">
+        <div class="watch-skeleton-player"></div>
+        <div class="watch-skeleton-list"></div>
+      </section>
+
+      <section id="manga-reader-content" class="manga-reader-layout" hidden>
+        <div class="manga-reader-main">
+          <div class="manga-reader-heading">
+            <p id="manga-reader-genre" class="eyebrow"></p>
+            <h1 id="manga-reader-title"></h1>
+            <p id="manga-reader-location" class="manga-reader-location"></p>
+          </div>
+
+          <div class="manga-page-wrap">
+            <img
+              id="manga-page-image"
+              class="manga-page-image"
+              src="assets/images/manga-page-placeholder.svg"
+              alt=""
+              width="900"
+              height="1272"
+            >
+            <div id="manga-page-error" class="manga-page-error" role="alert" hidden>
+              <strong>Sayfa yüklenemedi.</strong>
+              <p>Yerel görsel kaynağı açılamadı. Tekrar deneyebilir veya başka bir sayfaya geçebilirsin.</p>
+              <button id="manga-page-retry" class="button button-secondary" type="button">Tekrar dene</button>
+            </div>
+          </div>
+
+          <div class="manga-reader-controls" aria-label="Sayfa ve bölüm gezinme kontrolleri">
+            <button id="manga-page-previous" class="button button-secondary" type="button">Önceki sayfa</button>
+            <button id="manga-page-next" class="button button-primary" type="button">Sonraki sayfa</button>
+          </div>
+
+          <nav class="manga-chapter-controls" aria-label="Bölüm gezinme kontrolleri">
+            <button id="manga-chapter-previous" class="button button-secondary" type="button">Önceki bölüm</button>
+            <button id="manga-chapter-next" class="button button-primary" type="button">Sonraki bölüm</button>
+          </nav>
+
+          <section class="source-panel manga-source-panel" aria-labelledby="manga-source-title">
+            <div>
+              <p class="eyebrow">Görsel kullanımı</p>
+              <h2 id="manga-source-title">Orijinal demo görsel</h2>
+            </div>
+            <p>Bu fazdaki sayfalar Animora için üretilmiş yerel, telifsiz demo görselleridir. Gerçek manga görselleri lisanslı kaynakla değiştirilmeli ve yayın hakları doğrulanmalıdır.</p>
+          </section>
+        </div>
+
+        <aside class="manga-reader-sidebar" aria-label="Bölüm ve okuma bilgileri">
+          <section class="episode-panel" aria-labelledby="manga-reader-chapter-list-title">
+            <div class="episode-panel-heading">
+              <div>
+                <p class="eyebrow">Bölüm seçimi</p>
+                <h2 id="manga-reader-chapter-list-title">Bölümler</h2>
+              </div>
+              <span id="manga-reader-chapter-count"></span>
+            </div>
+            <div id="manga-reader-chapter-list" class="episode-list"></div>
+          </section>
+          <section class="history-panel" aria-labelledby="manga-progress-title">
+            <div class="history-heading">
+              <h2 id="manga-progress-title">Okuma ilerlemesi</h2>
+              <button id="manga-progress-clear" class="text-button" type="button">Sıfırla</button>
+            </div>
+            <p id="manga-progress-status" class="manga-progress-status" aria-live="polite"></p>
+          </section>
+        </aside>
+      </section>
+
+      <section id="manga-reader-empty" class="watch-empty" hidden aria-labelledby="manga-reader-empty-title">
+        <p class="eyebrow">Okuma kullanılamıyor</p>
+        <h1 id="manga-reader-empty-title">Bu manga henüz okuyucuya açılmadı.</h1>
+        <p id="manga-reader-empty-copy">Manga bulunamadı veya bölümleri yayınlanmamış olabilir.</p>
+        <a class="button button-primary" href="manga-detail.html">Manga detayına dön</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfasına dön">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <p>Anime ve manga keşfi için kişisel bir deneyim.</p>
+    </footer>
+
+    <script src="src/js/i18n.js" defer></script>
+    <script src="src/js/app.js" defer></script>
+  </body>
+</html>

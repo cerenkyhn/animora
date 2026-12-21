@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Animora yetkili yönetim paneli.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+    <title>Yönetim Paneli - Animora</title>
+    <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfası">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <nav class="site-nav" aria-label="Ana navigasyon">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="catalog.html">Anime</a>
+        <a href="manga-catalog.html">Manga</a>
+        <a href="profile.html">Profil</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="admin-main">
+      <section id="admin-loading" class="admin-state" role="status" aria-live="polite">
+        Yönetici oturumu doğrulanıyor...
+      </section>
+
+      <section id="admin-denied" class="admin-state" aria-labelledby="admin-denied-title" hidden>
+        <p class="eyebrow">403 - Erişim reddedildi</p>
+        <h1 id="admin-denied-title">Bu alan yönetici hesabına özeldir.</h1>
+        <p>Oturumunuz yok veya hesabınız yönetici rolüne sahip değil.</p>
+        <a class="button button-primary" href="auth.html">Giriş yap</a>
+        <a class="button button-secondary" href="index.html">Ana sayfaya dön</a>
+      </section>
+
+      <div id="admin-shell" class="admin-shell" hidden>
+        <aside class="admin-sidebar" aria-label="Yönetim menüsü">
+          <p class="eyebrow">Animora Yönetim</p>
+          <nav class="admin-nav">
+            <button type="button" class="admin-nav-button" data-admin-view="dashboard" aria-current="page">Genel bakış</button>
+            <button type="button" class="admin-nav-button" data-admin-view="content">Anime & Manga</button>
+            <button type="button" class="admin-nav-button" data-admin-view="taxonomy">Kategori & Tür</button>
+            <button type="button" class="admin-nav-button" data-admin-view="users">Kullanıcılar</button>
+            <button type="button" class="admin-nav-button" data-admin-view="moderation">Moderasyon</button>
+            <button type="button" class="admin-nav-button" data-admin-view="audit">İşlem kaydı</button>
+          </nav>
+        </aside>
+
+        <div class="admin-content">
+          <header class="admin-heading">
+            <div>
+              <p class="eyebrow">Yönetici alanı</p>
+              <h1 id="admin-view-title">Genel bakış</h1>
+            </div>
+            <button id="admin-logout" class="button button-secondary" type="button">Çıkış yap</button>
+          </header>
+
+          <section class="admin-view" data-admin-panel="dashboard">
+            <div class="admin-stats" aria-label="Yönetim istatistikleri">
+              <article><strong id="admin-anime-count">24</strong><span>Anime</span></article>
+              <article><strong id="admin-manga-count">12</strong><span>Manga</span></article>
+              <article><strong id="admin-user-count">0</strong><span>Kullanıcı</span></article>
+              <article><strong id="admin-report-count">0</strong><span>Bekleyen bildirim</span></article>
+            </div>
+            <section class="admin-card">
+              <h2>Son işlemler</h2>
+              <div id="admin-recent-audit" class="admin-table-wrap"></div>
+            </section>
+          </section>
+
+          <section class="admin-view" data-admin-panel="content" hidden>
+            <div class="admin-toolbar">
+              <label for="admin-content-search">İçerik ara
+                <input id="admin-content-search" type="search" placeholder="Ad veya tür">
+              </label>
+              <button id="admin-add-content" class="button button-primary" type="button">Yeni içerik</button>
+            </div>
+            <div class="admin-card">
+              <div id="admin-content-list" class="admin-table-wrap"></div>
+            </div>
+          </section>
+
+          <section class="admin-view" data-admin-panel="taxonomy" hidden>
+            <div class="admin-grid-two">
+              <form id="admin-category-form" class="admin-card admin-form" novalidate>
+                <h2>Kategoriler</h2>
+                <label for="admin-category-name">Kategori adı</label>
+                <input id="admin-category-name" maxlength="40" required>
+                <button class="button button-primary" type="submit">Kategori ekle</button>
+              </form>
+              <form id="admin-genre-form" class="admin-card admin-form" novalidate>
+                <h2>Türler</h2>
+                <label for="admin-genre-name">Tür adı</label>
+                <input id="admin-genre-name" maxlength="40" required>
+                <button class="button button-primary" type="submit">Tür ekle</button>
+              </form>
+            </div>
+            <div class="admin-card">
+              <h2>Mevcut seçenekler</h2>
+              <div id="admin-taxonomy-list" class="taxonomy-list"></div>
+            </div>
+          </section>
+
+          <section class="admin-view" data-admin-panel="users" hidden>
+            <div class="admin-card">
+              <div class="admin-toolbar">
+                <label for="admin-user-search">Kullanıcı ara
+                  <input id="admin-user-search" type="search" placeholder="Ad veya e-posta">
+                </label>
+              </div>
+              <div id="admin-user-list" class="admin-table-wrap"></div>
+            </div>
+          </section>
+
+          <section class="admin-view" data-admin-panel="moderation" hidden>
+            <div class="admin-card">
+              <h2>Raporlanan yorumlar</h2>
+              <div id="admin-moderation-list" class="moderation-list"></div>
+            </div>
+          </section>
+
+          <section class="admin-view" data-admin-panel="audit" hidden>
+            <div class="admin-card">
+              <h2>Değiştirilemez işlem kaydı</h2>
+              <div id="admin-audit-list" class="admin-table-wrap"></div>
+            </div>
+          </section>
+
+          <p id="admin-status" class="admin-status" role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfasına dön">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <p>Yetkili Animora yönetim alanı.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="src/js/i18n.js" defer></script>
+    <script src="src/js/app.js" defer></script>
+  </body>
+</html>

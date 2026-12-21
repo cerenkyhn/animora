@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Animora hesap giriş, kayıt ve şifre sıfırlama akışları.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+    <title>Üyelik ve Giriş - Animora</title>
+    <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfası">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <nav class="site-nav" aria-label="Ana navigasyon">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="catalog.html">Anime</a>
+        <a href="manga-catalog.html">Manga</a>
+        <a href="auth.html" aria-current="page">Giriş Yap</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="auth-main">
+      <section class="auth-shell" aria-labelledby="auth-title">
+        <div class="auth-aside">
+          <p class="eyebrow">Animora hesabı</p>
+          <h1 id="auth-title">Kütüphaneni yönet.</h1>
+          <p>İzleme geçmişi, manga ilerlemesi ve kişisel listeler için hesap akışı.</p>
+        </div>
+
+        <div class="auth-panel">
+          <div class="auth-tabs" role="tablist" aria-label="Üyelik işlemleri">
+            <button class="auth-tab" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-form" data-auth-tab="login">Giriş</button>
+            <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-form" data-auth-tab="register">Kayıt</button>
+            <button class="auth-tab" id="reset-tab" type="button" role="tab" aria-selected="false" aria-controls="reset-form" data-auth-tab="reset">Şifre sıfırla</button>
+          </div>
+
+          <form id="login-form" class="auth-form" role="tabpanel" aria-labelledby="login-tab" novalidate>
+            <div class="auth-field">
+              <label for="login-email">E-posta</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="auth-field">
+              <label for="login-password">Şifre</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="10" required>
+            </div>
+            <button class="button button-primary" type="submit">Giriş yap</button>
+          </form>
+
+          <form id="register-form" class="auth-form" role="tabpanel" aria-labelledby="register-tab" hidden novalidate>
+            <div class="auth-field">
+              <label for="register-name">Kullanıcı adı</label>
+              <input id="register-name" name="name" type="text" autocomplete="nickname" minlength="3" maxlength="30" required>
+            </div>
+            <div class="auth-field">
+              <label for="register-email">E-posta</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="auth-field">
+              <label for="register-password">Şifre</label>
+              <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="12" required aria-describedby="password-hint">
+              <p id="password-hint" class="auth-hint">En az 12 karakter; büyük/küçük harf, rakam ve sembol kullanın.</p>
+            </div>
+            <button class="button button-primary" type="submit">Hesap oluştur</button>
+          </form>
+
+          <form id="reset-form" class="auth-form" role="tabpanel" aria-labelledby="reset-tab" hidden novalidate>
+            <div class="auth-field">
+              <label for="reset-email">E-posta</label>
+              <input id="reset-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div id="reset-password-field" class="auth-field" hidden>
+              <label for="reset-password">Yeni şifre</label>
+              <input id="reset-password" name="password" type="password" autocomplete="new-password" minlength="12">
+              <p class="auth-hint">En az 12 karakter; büyük/küçük harf, rakam ve sembol kullanın.</p>
+            </div>
+            <button id="reset-submit" class="button button-primary" type="submit">Sıfırlama bağlantısı iste</button>
+          </form>
+
+          <p id="auth-status" class="auth-status" role="status" aria-live="polite" hidden></p>
+          <p class="auth-security-note">
+            Hesap işlemleri Supabase sunucu altyapısı üzerinden yapılır. Şifreler tarayıcıya veya proje dosyalarına kaydedilmez.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfasına dön">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <p>Anime ve manga keşfi için kişisel bir deneyim.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="src/js/i18n.js" defer></script>
+    <script src="src/js/app.js" defer></script>
+  </body>
+</html>

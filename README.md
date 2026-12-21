@@ -1,88 +1,60 @@
-# ✦ ANIMORA
+# Animora — C Aşaması Paketi
 
-### YOUR ANIME & MANGA UNIVERSE
+Animora; anime ve manga içeriklerini keşfetme, takip etme ve kişisel listeler oluşturma deneyimi sunmayı hedefleyen bir web platformudur.
 
-Discover new stories. Organize your collections. Explore your world.
+Bu paket, danışman formundaki **C — Yol Haritası (Roadmap)** ölçütlerini karşılamak amacıyla düzenlenmiştir.
 
-**DISCOVER · TRACK · COLLECT · EXPERIENCE**
+## Teknolojiler
+- HTML5
+- CSS3
+- JavaScript (ECMAScript 2022 / ES13)
+- Git ve GitHub
 
----
+Backend, veritabanı, framework, API ve ödeme altyapısı henüz seçilmemiştir.
 
-## 01. About Animora
+## Klasör Yapısı
+- `index.html`: temel ana sayfa ve belge girişi
+- `anime-detail.html`: anime ayrıntı, karakter, ilgili içerik ve puanlama sayfası
+- `watch.html`: bölüm listesi, video oynatıcı, gezinme, ilerleme ve geçmiş sayfası
+- `profile.html`: oturum korumalı kullanıcı profili, biyografi, avatar, gizlilik, öneri/bildirim tercihleri, topluluk moderasyonu ve içerik istatistikleri
+- `library.html`: oturum korumalı kişisel anime/manga kütüphanesi, durum filtreleri, sıralama ve boş durumlar
+- `admin.html`: oturum ve sunucu RPC doğrulamasıyla korunan yönetim paneli; içerik, kategori/tür, kullanıcı, moderasyon ve işlem kaydı ekranları
+- `src/css/`: stil dosyaları
+- `src/js/`: istemci tarafı JavaScript dosyaları
+- `assets/images/`: görsel varlıkları
+- `assets/icons/`: ikon dosyaları
+- `docs/`: proje kararları ve çalışma belgeleri
+- `phases/`: 20 fazın görev ve rapor dosyaları
 
-Animora is a modern anime and manga discovery and tracking platform designed to bring content exploration, personal collections, and user experience together in one digital environment.
+## Adlandırma Standardı
+- Klasörler ve statik dosyalar için küçük harf, kelime ayrımı olarak tire kullanılır.
+- HTML dosyaları kısa ve anlamlı tutulur (`index.html`, `catalog.html`).
+- CSS ve JavaScript dosyaları sayfaya göre isimlendirilir (`style.css`, `app.js`).
+- Markdown dosyaları büyük harfli faz adını korur (`FAZ-01.md`) veya açıklayıcı küçük harfli dosya adı kullanır.
+- Görseller için içerik ve kullanımını anlatan isimler kullanılır (`anime-card-placeholder.webp`).
 
-The platform aims to provide anime and manga enthusiasts with an organized, accessible, and visually engaging experience.
+## Yerel Çalıştırma
+Ana sayfayı çift tıklayarak veya Windows'ta bir terminalde proje klasöründe şu komutla açabilirsiniz:
 
-Our vision is to create a unified space where users can discover new content, manage their interests, and build their personal collections.
-
-## 02. Core Features
-
-- **Anime Discovery:** Explore anime content through an organized platform.
-- **Manga Discovery:** Discover manga and expand personal collections.
-- **Search System:** Find content through an intuitive search experience.
-- **Personal Collections:** Organize favorite anime and manga.
-- **Tracking System:** Keep track of watching and reading activities.
-- **Premium Membership:** Access a separately planned subscription experience.
-
-## 03. Animora Premium
-
-Animora Premium is a planned membership system designed to extend the platform experience.
-
-The subscription concept, membership structure, and planned premium features are documented separately.
-
-See: `PREMIUM_ABONELIK.md`
-
-## 04. Development Principles
-
-| Principle | Description |
-|---|---|
-| Security | Prioritize application and data security. |
-| Performance | Aim for fast and efficient operation. |
-| User Experience | Provide intuitive and accessible navigation. |
-| Design | Maintain a consistent and modern interface. |
-| Scalability | Build a structure suitable for future expansion. |
-| Reliability | Validate functionality through testing. |
-
-## 05. Project Structure
-
-```text
-animora/
-├── README.md
-├── ROADMAP.md
-├── PROJE_MAKALESI.md
-├── PREMIUM_ABONELIK.md
-├── index.html
-└── premium.html
+```powershell
+Start-Process .\index.html
 ```
 
-## 06. Development Roadmap
+## Yayın
 
-Animora follows a phase-based development process.
+Statik yayın GitHub Pages ve `.github/workflows/deploy-pages.yml` workflow'u ile hazırlanmıştır. Production alan adı, DNS, HTTPS doğrulaması, Supabase URL ayarları ve gerçek canlı testler henüz dış sistem erişimi gerektirdiği için kullanıcı onayı ve canlı ortam bilgileri beklenmektedir.
 
-Each phase is planned, implemented, tested, and documented separately.
+Yayın öncesi/sonrası adımlar, güvenlik başlıkları, yedekleme ve geri dönüş prosedürü için `docs/DEPLOYMENT.md` dosyasına bakın.
 
-Progression between phases requires review and approval.
+## İçerik
+- `ROADMAP.md`: Genel yol haritası, 20 faz bağlantısı, dört temel kalite ilkesi ve C kontrol listesi.
+- `phases/FAZ-01.md` … `phases/FAZ-20.md`: Her faz için ayrı TODO dosyası.
+- `docs/TECH_STACK.md`: Teknolojiler, bilinen sürümler ve henüz kesinleşmeyen kararlar.
+- `docs/GITHUB_WORKFLOW.md`: Faz bazlı GitHub ve commit/push çalışma düzeni.
+- `.cursor/rules/animora.mdc`: AI geliştirme kuralları.
+- `premium.html`, `PREMIUM_ABONELIK.md` ve `PROJE_MAKALESI.md`: Depodaki mevcut Premium sayfası ve proje dokümanları korunur.
 
-See: `ROADMAP.md`
+## GitHub'a ekleme
+ZIP'i açtıktan sonra içindeki dosya ve klasörleri Animora deposunun kök dizinine yükleyin. `.cursor` klasörünün gizli klasör olabileceğini unutmayın; dosya yöneticisinde görünmüyorsa gizli dosyaları göster seçeneğini açın.
 
-## 07. Documentation
-
-| File | Purpose |
-|---|---|
-| `README.md` | Project introduction |
-| `ROADMAP.md` | Development phases and tasks |
-| `PROJE_MAKALESI.md` | Project documentation |
-| `PREMIUM_ABONELIK.md` | Premium membership concept |
-
-## 08. Project Status
-
-**Status: In Development**
-
-Animora is under active development. Features and project components will be implemented progressively according to the development roadmap.
-
----
-
-### ✦ ANIMORA
-
-*Your world. Your collection. Your experience.*
+Dosyaların GitHub'a yüklenmesi ve uygulamanın test edilmesi ayrı işlemlerdir. Bu paket tek başına canlıya alınmış bir uygulama anlamına gelmez.

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="308" height="80" viewBox="0 0 308 80" role="img" aria-labelledby="title description">
+  <title id="title">Animora</title>
+  <desc id="description">Animora mor renkli yıldız işaretli kelime logosu</desc>
+  <defs>
+    <linearGradient id="mark" x1="12" y1="8" x2="68" y2="72" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C4B5FD"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="20" fill="#151827"/>
+  <path d="M40 12l6.7 18.2L65 36l-18.3 5.8L40 60l-6.7-18.2L15 36l18.3-5.8L40 12z" fill="url(#mark)"/>
+  <circle cx="40" cy="36" r="7" fill="#F7F8FF"/>
+  <text x="94" y="54" fill="#F7F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">Animora</text>
+</svg>

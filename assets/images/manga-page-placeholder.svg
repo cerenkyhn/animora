@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1272" viewBox="0 0 900 1272" role="img" aria-labelledby="title description">
+  <title id="title">Animora manga demo sayfası</title>
+  <desc id="description">Mor tonlu, çizgi roman düzeninde orijinal demo görseli.</desc>
+  <rect width="900" height="1272" fill="#f4f1ff"/>
+  <g fill="#151827" stroke="#090b14" stroke-width="10">
+    <rect x="48" y="48" width="804" height="220" rx="12"/>
+    <rect x="48" y="292" width="390" height="390" rx="12"/>
+    <rect x="462" y="292" width="390" height="390" rx="12"/>
+    <rect x="48" y="706" width="804" height="518" rx="12"/>
+  </g>
+  <g fill="#c4b5fd" stroke="#090b14" stroke-width="8">
+    <circle cx="243" cy="487" r="92"/>
+    <circle cx="657" cy="487" r="92"/>
+  </g>
+  <g fill="#090b14">
+    <circle cx="216" cy="470" r="10"/>
+    <circle cx="270" cy="470" r="10"/>
+    <circle cx="630" cy="470" r="10"/>
+    <circle cx="684" cy="470" r="10"/>
+    <path d="M205 530 Q243 558 281 530" fill="none" stroke="#090b14" stroke-width="10" stroke-linecap="round"/>
+    <path d="M619 530 Q657 558 695 530" fill="none" stroke="#090b14" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g fill="#f7f8ff" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <text x="450" y="135" font-size="44" font-weight="800">ANIMORA</text>
+    <text x="450" y="188" font-size="25">ORİJİNAL DEMO SAYFA</text>
+  </g>
+  <g fill="none" stroke="#8b5cf6" stroke-width="18" stroke-linecap="round">
+    <path d="M108 820 Q250 760 340 920 T610 1020 T840 900"/>
+  </g>
+  <g fill="#090b14" font-family="Segoe UI, Arial, sans-serif">
+    <text x="450" y="1160" font-size="24" text-anchor="middle">Sayfa  •  Bölüm</text>
+  </g>
+</svg>

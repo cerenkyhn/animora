@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Animora anime detay sayfası: özet, puan, karakterler ve ilgili içerikler.">
+    <title>Anime Detayı - Animora</title>
+    <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfası">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <nav class="site-nav" aria-label="Ana navigasyon">
+        <a href="index.html#featured">Keşfet</a>
+        <a href="catalog.html" aria-current="page">Anime</a>
+        <a href="manga-catalog.html">Manga</a>
+        <a href="index.html#premium">Premium</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="anime-detail-page">
+      <section id="anime-detail-loading" class="anime-detail-loading" aria-label="Anime bilgileri yükleniyor" aria-busy="true">
+        <div class="detail-skeleton detail-skeleton-cover"></div>
+        <div class="detail-skeleton detail-skeleton-copy"></div>
+      </section>
+
+      <article id="anime-detail" class="anime-detail" hidden>
+        <div class="detail-breadcrumb">
+          <a href="catalog.html">Anime kataloğu</a>
+          <span aria-hidden="true">/</span>
+          <span id="detail-breadcrumb-title">Anime</span>
+        </div>
+
+        <div class="detail-hero">
+          <div id="detail-cover" class="detail-cover poster" aria-label="Anime kapak görseli"></div>
+          <div class="detail-summary">
+            <p id="detail-genre" class="eyebrow"></p>
+            <h1 id="detail-title"></h1>
+            <div id="detail-score" class="detail-score" aria-label="Anime puanı"></div>
+            <p id="detail-description" class="detail-description"></p>
+            <div class="detail-actions">
+              <a id="detail-watch" class="button button-primary" href="watch.html">İzlemeye başla</a>
+              <button id="detail-library" class="button button-secondary" type="button" aria-pressed="false">
+                Kütüphaneme ekle
+              </button>
+              <label class="library-status-field">
+                <span>İzleme durumu</span>
+                <select id="detail-library-status">
+                  <option value="none">Listede değil</option>
+                  <option value="izleniyor">İzleniyor</option>
+                  <option value="tamamlandi">Tamamlandı</option>
+                  <option value="birakildi">Bırakıldı</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <section class="detail-info" aria-labelledby="detail-info-title">
+          <h2 id="detail-info-title">İçerik bilgileri</h2>
+          <dl id="detail-facts" class="detail-facts"></dl>
+        </section>
+
+        <section class="detail-section" aria-labelledby="detail-char-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Kadro</p>
+              <h2 id="detail-char-title">Karakterler</h2>
+            </div>
+          </div>
+          <div id="detail-characters" class="character-grid"></div>
+        </section>
+
+        <section class="detail-section" aria-labelledby="detail-related-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Benzer seçkiler</p>
+              <h2 id="detail-related-title">İlgili içerikler</h2>
+            </div>
+            <a class="section-link" href="catalog.html">Tüm katalog</a>
+          </div>
+          <div id="detail-related" class="content-grid"></div>
+        </section>
+
+        <section class="detail-section rating-panel" aria-labelledby="detail-rating-title">
+          <div>
+            <p class="eyebrow">Topluluk</p>
+            <h2 id="detail-rating-title">Bu animeyi puanla</h2>
+          </div>
+          <div id="detail-rating" class="rating-buttons" role="radiogroup" aria-label="Anime puanı">
+            <button type="button" role="radio" aria-checked="false" data-rating="1">1</button>
+            <button type="button" role="radio" aria-checked="false" data-rating="2">2</button>
+            <button type="button" role="radio" aria-checked="false" data-rating="3">3</button>
+            <button type="button" role="radio" aria-checked="false" data-rating="4">4</button>
+            <button type="button" role="radio" aria-checked="false" data-rating="5">5</button>
+          </div>
+          <p id="rating-status" class="rating-status" aria-live="polite"></p>
+        </section>
+
+        <section class="detail-section community-panel" aria-labelledby="anime-community-title">
+          <div class="section-heading community-heading">
+            <div>
+              <p class="eyebrow">Topluluk</p>
+              <h2 id="anime-community-title">Yorumlar ve tartışmalar</h2>
+            </div>
+            <button id="anime-follow-author" class="button button-secondary" type="button" aria-pressed="false">
+              İçerik oluşturucusunu takip et
+            </button>
+          </div>
+
+          <form id="anime-comment-form" class="community-form" novalidate>
+            <label for="anime-comment-text">Yorumunuz</label>
+            <textarea id="anime-comment-text" maxlength="500" minlength="3" required aria-describedby="anime-comment-hint"></textarea>
+            <p id="anime-comment-hint" class="auth-hint">En fazla 500 karakter. Spam ve hakaret içeren yorumlar yayınlanamaz.</p>
+            <div class="community-form-actions">
+              <button id="anime-comment-submit" class="button button-primary" type="submit">Yorumu paylaş</button>
+              <button id="anime-comment-cancel" class="button button-secondary" type="button" hidden>Düzenlemeyi iptal et</button>
+            </div>
+            <p id="anime-comment-status" class="community-status" role="status" aria-live="polite"></p>
+          </form>
+          <div id="anime-comments" class="community-comments" aria-live="polite"></div>
+        </section>
+      </article>
+
+      <section id="anime-detail-empty" class="detail-empty" hidden aria-labelledby="detail-empty-title">
+        <p class="eyebrow">İçerik bulunamadı</p>
+        <h1 id="detail-empty-title">Bu anime mevcut değil.</h1>
+        <p>Bağlantı eksik veya değişmiş olabilir. Katalogda başka içerikler bulabilirsin.</p>
+        <a class="button button-primary" href="catalog.html">Kataloğa dön</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfasına dön">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <p>Anime ve manga keşfi için kişisel bir deneyim.</p>
+    </footer>
+
+    <script src="src/js/i18n.js" defer></script>
+    <script src="src/js/app.js" defer></script>
+  </body>
+</html>

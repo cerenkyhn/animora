@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Animora kullanıcı profil, gizlilik ve hesap ayarları.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+    <title>Kullanıcı Profili - Animora</title>
+    <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfası">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <nav class="site-nav" aria-label="Ana navigasyon">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="catalog.html">Anime</a>
+        <a href="manga-catalog.html">Manga</a>
+        <a href="auth.html" aria-current="page">Giriş Yap</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="profile-main">
+      <div id="profile-loading" class="profile-empty" role="status" aria-live="polite">
+        Profil oturumu doğrulanıyor...
+      </div>
+
+      <div id="profile-empty" class="profile-empty" hidden>
+        <p class="eyebrow">Oturum gerekli</p>
+        <h1>Profili görüntülemek için giriş yapın.</h1>
+        <p>Hesap bilgileri ve kişisel tercihlerinizi yalnızca oturum açtığınızda düzenleyebilirsiniz.</p>
+        <a class="button button-primary" href="auth.html">Giriş veya kayıt</a>
+      </div>
+
+      <div id="profile-shell" class="profile-shell" hidden>
+        <aside class="profile-card" aria-labelledby="profile-name">
+          <div id="profile-avatar" class="profile-avatar" role="img" aria-label="Profil avatarı">A</div>
+          <h1 id="profile-name">Animora Kullanıcısı</h1>
+          <p id="profile-email" class="profile-email"></p>
+        </aside>
+
+        <section class="profile-form-card" aria-label="Profil düzenleme">
+          <h2>Profil bilgileri</h2>
+          <form id="profile-form" class="profile-form" novalidate>
+            <div>
+              <label for="display-name">Görünen ad</label>
+              <input id="display-name" name="displayName" type="text" autocomplete="nickname" minlength="3" maxlength="30" required>
+            </div>
+            <div>
+              <label for="profile-bio">Biyografi</label>
+              <textarea id="profile-bio" name="bio" maxlength="280" aria-describedby="bio-hint"></textarea>
+              <p id="bio-hint" class="auth-hint">En fazla 280 karakter.</p>
+            </div>
+            <div>
+              <label for="avatar-url">Avatar görseli URL'si</label>
+              <input id="avatar-url" name="avatarUrl" type="url" maxlength="500" inputmode="url" aria-describedby="avatar-hint">
+              <p id="avatar-hint" class="auth-hint">Yalnızca HTTPS adresi desteklenir. Boş bırakırsanız adınızın ilk harfi kullanılır.</p>
+            </div>
+
+            <fieldset class="profile-settings">
+              <legend>Hesap ve gizlilik</legend>
+              <label>
+                <input id="public-profile" name="publicProfile" type="checkbox">
+                Profilimi topluluk görünümünde göster
+              </label>
+              <label>
+                <input id="share-activity" name="shareActivity" type="checkbox">
+                Anime ve manga etkinliklerini paylaş
+              </label>
+            </fieldset>
+
+            <fieldset class="profile-settings">
+              <legend>Öneri ve bildirim tercihleri</legend>
+              <label>
+                <input id="recommendations-enabled" name="recommendationsEnabled" type="checkbox">
+                İzleme ve okuma geçmişine göre kişisel öneriler göster
+              </label>
+              <label>
+                <input id="notifications-enabled" name="notificationsEnabled" type="checkbox">
+                Yeni bölüm ve ilgili içerik bildirimlerini göster
+              </label>
+              <div>
+                <label for="preferred-genres">Tercih edilen türler</label>
+                <select id="preferred-genres" name="preferredGenres" multiple size="5" aria-describedby="preferred-genres-hint">
+                  <option value="Macera">Macera</option>
+                  <option value="Fantastik">Fantastik</option>
+                  <option value="Spor">Spor</option>
+                  <option value="Bilim kurgu">Bilim kurgu</option>
+                  <option value="Aksiyon">Aksiyon</option>
+                  <option value="Dram">Dram</option>
+                  <option value="Romantik">Romantik</option>
+                  <option value="Gizem">Gizem</option>
+                </select>
+                <p id="preferred-genres-hint" class="auth-hint">Birden fazla tür seçmek için Ctrl tuşunu kullanın.</p>
+              </div>
+            </fieldset>
+
+            <div class="profile-actions">
+              <button class="button button-primary" type="submit">Profili kaydet</button>
+              <a class="button button-secondary" href="library.html">Kütüphanem</a>
+              <button id="profile-logout" class="button button-secondary" type="button">Çıkış yap</button>
+            </div>
+            <p id="profile-status" class="profile-status" role="status" aria-live="polite" hidden></p>
+          </form>
+
+          <section class="profile-settings" aria-labelledby="profile-content-title">
+            <h2 id="profile-content-title">İçerik ilişkilendirmeleri</h2>
+            <p class="auth-hint">Bu bilgiler tarayıcınızda saklanan bu oturumun kütüphane verilerinden hesaplanır.</p>
+            <div class="profile-stats" aria-label="Profil içerik istatistikleri">
+              <div><strong id="profile-watch-count">0</strong><span>İzleme kaydı</span></div>
+              <div><strong id="profile-manga-count">0</strong><span>Manga ilerlemesi</span></div>
+              <div><strong id="profile-library-count">0</strong><span>Kütüphane öğesi</span></div>
+            </div>
+          </section>
+
+          <section class="profile-settings community-moderation" aria-labelledby="profile-moderation-title">
+            <h2 id="profile-moderation-title">Topluluk moderasyonu</h2>
+            <p class="auth-hint">Raporlanan yorumlar burada listelenir. Gizlenen yorumlar yalnızca bu tarayıcı oturumunda kaldırılır.</p>
+            <div id="profile-moderation-list" class="moderation-list"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfasına dön">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
+        <span class="visually-hidden">Animora</span>
+      </a>
+      <p>Anime ve manga keşfi için kişisel bir deneyim.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="src/js/i18n.js" defer></script>
+    <script src="src/js/app.js" defer></script>
+  </body>
+</html>

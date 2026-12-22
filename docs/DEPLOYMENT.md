@@ -26,6 +26,13 @@ Yerel test için VS Code Live Server adresi `http://127.0.0.1:5500` ise Supabase
 8. Domain ve HTTPS için DNS doğrulama kayıtlarını ayarla.
 9. GitHub Pages → Settings → Pages altında Build and deployment kaynağını `GitHub Actions` olarak seç.
 
+## Arama motorları
+
+- `robots.txt` genel sayfaların taranmasına izin verir ve `sitemap.xml` herkese açık temel sayfaları listeler.
+- Google'ın siteyi bulması ve sonuçlara eklemesi zaman alabilir; arama sırası veya belirli bir sorguda görünme garantisi yoktur.
+- Google Search Console'da URL-prefix mülkü olarak `https://cerenkyhn.github.io/animora/` ekleyip sahipliği doğrulayın, ardından `/animora/sitemap.xml` site haritasını gönderin ve URL Denetimi'nden ana sayfa için indeksleme isteyin.
+- Siteyi yalnızca `Animora` diye aratmak yeni bir siteyi buldurmayabilir. Doğrudan URL ile test edin veya `site:cerenkyhn.github.io/animora` sorgusunu kullanın.
+
 ## HTTPS ve güvenlik başlıkları
 
 GitHub Pages HTTPS'i ve TLS sertifikasını otomatik yönetir; özel alan adı kullanılıyorsa DNS doğrulaması tamamlanmalı ve "Enforce HTTPS" etkinleştirilmelidir.

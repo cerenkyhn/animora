@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /auth.html
+Disallow: /admin.html
+Disallow: /profile.html
+Disallow: /library.html
+Disallow: /watch.html
+Disallow: /manga-reader.html
+
+Sitemap: https://cerenkyhn.github.io/animora/sitemap.xml

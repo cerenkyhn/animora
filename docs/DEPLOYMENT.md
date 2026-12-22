@@ -19,6 +19,7 @@ Yerel test için VS Code Live Server adresi `http://127.0.0.1:5500` ise Supabase
 2. Authentication → URL Configuration bölümünde Site URL alanını gerçek yayın alan adına ayarla.
 3. `https://<canli-domain>/auth.html` adresini Redirect URLs listesine ekle.
 4. Parola politikasını, e-posta doğrulaması, CAPTCHA ve sunucu tarafı rate limit ayarlarını etkinleştir.
+   Supabase'in varsayılan e-posta gönderim sınırı saatte 2 e-postadır; tekrar denemeler `429` hatası doğurabilir. Uygulama bu yanıtı kullanıcıya bekleme süresi ve SMTP bilgisini göstererek açıklar. Canlı kullanım için Authentication → Emails → SMTP Settings bölümünde özel SMTP sağlayıcısı yapılandırın ve sağlayıcının limitlerine uyun.
 5. Migration dosyalarını yayın öncesi staging veya üretim veritabanına sürüm sırasıyla uygula.
 6. RLS, yönetici RPC ve audit log kontrollerini gerçek oturumlarla doğrula.
 7. Yedekleme/PITR durumunu ve son yedekleme zamanını kaydet.

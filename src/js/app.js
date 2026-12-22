@@ -2679,11 +2679,16 @@ if (authPanel) {
       options: signUpOptions
     });
     if (error) {
+      if (error.status === 429) {
+        setStatus("Supabase e-posta gönderim sınırına ulaşıldı. Yeni kayıt denemeden önce yaklaşık 1 saat bekleyin. Daha yüksek e-posta hacmi için özel SMTP yapılandırın.", "error");
+        return;
+      }
       setStatus("Kayıt tamamlanamadı. Bilgilerinizi kontrol edin veya daha sonra tekrar deneyin.", "error");
       return;
     }
     clearAuthThrottle("register");
-    setStatus("Kayıt isteği gönderildi. Hesabı doğrulamak için e-posta kutunu kontrol edin.", "success");
+    const redirectNotice = redirectUrl ? ` Doğrulama bağlantısı şu adrese dönecek: ${redirectUrl}` : "";
+    setStatus(`Kayıt isteği gönderildi. Hesabı doğrulamak için e-posta kutunu kontrol edin.${redirectNotice}`, "success");
   });
 
   const resetPasswordField = document.querySelector("#reset-password-field");

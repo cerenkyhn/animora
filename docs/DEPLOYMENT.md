@@ -62,3 +62,11 @@ GitHub Pages sunucu seviyesi `Strict-Transport-Security`, `X-Frame-Options`, `Pe
 - Gerçek kayıt/giriş/oturum ve yetkisiz yönetici erişimi kontrolleri.
 - Mobil, tablet ve masaüstü temel akışlarında yatay taşma olmaması.
 - Son yedekleme ve geri dönüş talimatının kayıt altına alınması.
+
+## Canlı yayın durumu
+
+- Birincil GitHub Pages adresi: `https://cerenkyhn.github.io/animora/`
+- GitHub Pages HTTPS/TLS kontrolü: Aktif.
+- Statik yayın akışı: `.github/workflows/deploy-pages.yml`.
+- Özel domain kullanılmadığı sürece GitHub Pages adresi birincil canlı alan adıdır.
+- Supabase Authentication Site URL ve Redirect URL değerleri gerçek canlı alan adının son ekiyle güncellenmelidir.

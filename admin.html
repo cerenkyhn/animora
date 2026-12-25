@@ -84,6 +84,24 @@
             <div class="admin-card">
               <div id="admin-content-list" class="admin-table-wrap"></div>
             </div>
+            <div class="admin-card">
+              <h2>Bölüm videosu yükle</h2>
+              <p class="admin-card-hint">Seçtiğin videoyu Supabase deposuna yükler ve izleme sayfasındaki bölüme bağlar. En fazla 50 MB (mp4, webm, ogg).</p>
+              <form id="admin-video-form" class="admin-form admin-video-form" novalidate>
+                <label for="admin-video-anime">Anime
+                  <select id="admin-video-anime" required></select>
+                </label>
+                <label for="admin-video-episode">Bölüm
+                  <input id="admin-video-episode" type="number" min="1" value="1" required>
+                </label>
+                <label for="admin-video-file">Video dosyası
+                  <input id="admin-video-file" type="file" accept="video/mp4,video/webm,video/ogg" required>
+                </label>
+                <button id="admin-video-submit" class="button button-primary" type="submit">Yükle ve bağla</button>
+              </form>
+              <p id="admin-video-progress" class="admin-video-progress" role="status" aria-live="polite" hidden></p>
+              <div id="admin-video-list" class="admin-table-wrap"></div>
+            </div>
           </section>
 
           <section class="admin-view" data-admin-panel="taxonomy" hidden>

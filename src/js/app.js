@@ -1451,8 +1451,37 @@ if (watchPage) {
     document.querySelector("#watch-episode-label").textContent = `Bölüm ${episode} / ${selected.episodeCount}`;
     document.querySelector("#episode-count").textContent = `${selected.episodeCount} bölüm`;
 
-    source.src = demoVideoSource;
-    player.load();
+    const applyEpisodeVideo = async () => {
+      let videoUrl = demoVideoSource;
+      try {
+        const params = new URLSearchParams({
+          anime_slug: `eq.${selected.slug}`,
+          episode: `eq.${episode}`,
+          select: "video_url",
+          limit: "1"
+        });
+        const response = await fetch(
+          `${animoraSupabaseUrl}/rest/v1/anime_videos?${params.toString()}`,
+          {
+            headers: {
+              apikey: animoraSupabaseKey,
+              Authorization: `Bearer ${animoraSupabaseKey}`
+            }
+          }
+        );
+        if (response.ok) {
+          const rows = await response.json();
+          if (Array.isArray(rows) && rows[0] && rows[0].video_url) {
+            videoUrl = rows[0].video_url;
+          }
+        }
+      } catch {
+        // Ağ hatası durumunda lisanslı demo kaynağı kullanılır.
+      }
+      source.src = videoUrl;
+      player.load();
+    };
+    applyEpisodeVideo();
 
     const episodeList = document.querySelector("#episode-list");
     episodeList.replaceChildren();
@@ -2242,6 +2271,177 @@ if (adminShell) {
     window.location.assign("auth.html");
   });
 
+  const animoraVideoCatalog = [
+    { slug: "gokyuzu-mirasi", title: "Gökyüzü Mirası" },
+    { slug: "gece-akademisi", title: "Gece Akademisi" },
+    { slug: "son-spor", title: "Son Spor" },
+    { slug: "zamanin-yankisi", title: "Zamanın Yankısı" },
+    { slug: "demir-yollar", title: "Demir Yollar" },
+    { slug: "bir-yaz-anisi", title: "Bir Yaz Anısı" },
+    { slug: "ay-sirri", title: "Ay Sırrı" },
+    { slug: "mavi-kompas", title: "Mavi Kompas" },
+    { slug: "lastik-sampiyonu", title: "Lastik Şampiyonu" },
+    { slug: "nexus-0", title: "Nexus 0" },
+    { slug: "sisli-kale", title: "Sisli Kale" },
+    { slug: "mor-bahar", title: "Mor Bahar" }
+  ];
+
+  const videoForm = document.querySelector("#admin-video-form");
+  const videoAnimeSelect = document.querySelector("#admin-video-anime");
+  const videoEpisodeInput = document.querySelector("#admin-video-episode");
+  const videoFileInput = document.querySelector("#admin-video-file");
+  const videoSubmit = document.querySelector("#admin-video-submit");
+  const videoProgress = document.querySelector("#admin-video-progress");
+  const videoList = document.querySelector("#admin-video-list");
+
+  const populateVideoSelect = () => {
+    if (!videoAnimeSelect || videoAnimeSelect.options.length) return;
+    animoraVideoCatalog.forEach((anime) => {
+      const option = document.createElement("option");
+      option.value = anime.slug;
+      option.textContent = anime.title;
+      videoAnimeSelect.append(option);
+    });
+  };
+
+  const setVideoProgress = (message, tone = "info") => {
+    if (!videoProgress) return;
+    videoProgress.textContent = message;
+    videoProgress.dataset.tone = tone;
+    videoProgress.hidden = !message;
+  };
+
+  const renderVideos = async () => {
+    if (!videoList) return;
+    videoList.replaceChildren();
+    if (!supabase) return;
+    const { data, error } = await supabase
+      .from("anime_videos")
+      .select("anime_slug, episode, video_url, title, updated_at")
+      .order("updated_at", { ascending: false });
+    if (error) {
+      const warn = document.createElement("p");
+      warn.className = "admin-empty";
+      warn.textContent = "Yüklü videolar okunamadı.";
+      videoList.append(warn);
+      return;
+    }
+    if (!data || !data.length) {
+      const empty = document.createElement("p");
+      empty.className = "admin-empty";
+      empty.textContent = "Henüz video yüklenmedi.";
+      videoList.append(empty);
+      return;
+    }
+    const table = document.createElement("table");
+    table.className = "admin-table";
+    table.innerHTML = "<thead><tr><th>Anime</th><th>Bölüm</th><th>Video</th><th>İşlem</th></tr></thead>";
+    const body = document.createElement("tbody");
+    data.forEach((item) => {
+      const row = document.createElement("tr");
+      const name = document.createElement("td");
+      const known = animoraVideoCatalog.find((a) => a.slug === item.anime_slug);
+      name.textContent = known ? known.title : item.anime_slug;
+      const ep = document.createElement("td");
+      ep.textContent = String(item.episode);
+      const link = document.createElement("td");
+      const anchor = document.createElement("a");
+      anchor.href = `watch.html?anime=${encodeURIComponent(item.anime_slug)}&episode=${item.episode}`;
+      anchor.textContent = "İzle";
+      anchor.target = "_blank";
+      anchor.rel = "noopener";
+      link.append(anchor);
+      const action = document.createElement("td");
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "admin-inline-action";
+      remove.textContent = "Sil";
+      remove.addEventListener("click", async () => {
+        remove.disabled = true;
+        const { error: delError } = await supabase
+          .from("anime_videos")
+          .delete()
+          .eq("anime_slug", item.anime_slug)
+          .eq("episode", item.episode);
+        if (delError) {
+          setAdminStatus("Video bağlantısı silinemedi.", "error");
+          remove.disabled = false;
+          return;
+        }
+        addAudit("Video bağlantısı silindi", "Video", `${item.anime_slug}#${item.episode}`);
+        renderAudit();
+        renderVideos();
+        setAdminStatus("Video bağlantısı silindi.", "success");
+      });
+      action.append(remove);
+      row.append(name, ep, link, action);
+      body.append(row);
+    });
+    table.append(body);
+    videoList.append(table);
+  };
+
+  if (videoForm) {
+    videoForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!supabase) {
+        setAdminStatus("Supabase bağlantısı yok.", "error");
+        return;
+      }
+      const slug = videoAnimeSelect.value;
+      const episode = Math.max(1, Number.parseInt(videoEpisodeInput.value, 10) || 1);
+      const file = videoFileInput.files && videoFileInput.files[0];
+      if (!slug || !file) {
+        setAdminStatus("Anime ve video dosyası seçilmeli.", "error");
+        return;
+      }
+      if (file.size > 52428800) {
+        setAdminStatus("Dosya 50 MB sınırını aşıyor.", "error");
+        return;
+      }
+      videoSubmit.disabled = true;
+      setVideoProgress("Yükleniyor…");
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = `${slug}/ep-${episode}-${Date.now()}-${safeName}`;
+      const { error: uploadError } = await supabase.storage
+        .from("episodes")
+        .upload(path, file, { upsert: true, contentType: file.type });
+      if (uploadError) {
+        setVideoProgress("");
+        setAdminStatus(`Yükleme başarısız: ${uploadError.message}`, "error");
+        videoSubmit.disabled = false;
+        return;
+      }
+      const { data: publicData } = supabase.storage.from("episodes").getPublicUrl(path);
+      const videoUrl = publicData?.publicUrl;
+      const known = animoraVideoCatalog.find((a) => a.slug === slug);
+      const { data: sessionData } = await supabase.auth.getSession();
+      const { error: upsertError } = await supabase
+        .from("anime_videos")
+        .upsert({
+          anime_slug: slug,
+          episode,
+          video_url: videoUrl,
+          title: known ? known.title : slug,
+          updated_by: sessionData?.session?.user?.id || null,
+          updated_at: new Date().toISOString()
+        }, { onConflict: "anime_slug,episode" });
+      if (upsertError) {
+        setVideoProgress("");
+        setAdminStatus(`Video kaydedilemedi: ${upsertError.message}`, "error");
+        videoSubmit.disabled = false;
+        return;
+      }
+      setVideoProgress("");
+      videoFileInput.value = "";
+      addAudit("Video yüklendi", "Video", `${slug}#${episode}`);
+      renderAudit();
+      renderVideos();
+      setAdminStatus("Video yüklendi ve bölüme bağlandı.", "success");
+      videoSubmit.disabled = false;
+    });
+  }
+
   const initializeAdmin = async () => {
     if (!supabase) {
       loading.hidden = true;
@@ -2262,11 +2462,13 @@ if (adminShell) {
     }
     loading.hidden = true;
     adminShell.hidden = false;
+    populateVideoSelect();
     renderContent();
     renderTaxonomy();
     renderUsers();
     renderModeration();
     renderAudit();
+    renderVideos();
   };
 
   initializeAdmin();

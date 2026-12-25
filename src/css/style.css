@@ -2639,7 +2639,8 @@ h1 {
 }
 
 .admin-toolbar input,
-.admin-form input {
+.admin-form input,
+.admin-form select {
   min-width: 280px;
   min-height: 44px;
   border: 1px solid var(--color-border);
@@ -2648,6 +2649,34 @@ h1 {
   color: var(--color-text);
   background: var(--color-bg);
   font: inherit;
+}
+
+.admin-card-hint {
+  margin: 0 0 12px;
+  color: var(--color-text-muted, #6b7280);
+  font-size: 0.9rem;
+}
+
+.admin-video-form {
+  margin-bottom: 12px;
+}
+
+.admin-video-form input[type="file"] {
+  padding: 8px;
+}
+
+.admin-video-progress {
+  margin: 8px 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #6b7280);
+}
+
+.admin-video-progress[data-tone="error"] {
+  color: #dc2626;
+}
+
+.admin-video-progress[data-tone="success"] {
+  color: #16a34a;
 }
 
 .admin-grid-two {

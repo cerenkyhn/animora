@@ -1,15 +1,12 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="tr">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Animora yetkili yönetim paneli.">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+    <meta name="description" content="Animora yönetim paneli: anime ekleme/silme, local MP4 dosya yükleme ve YouTube video bağlama.">
     <title>Yönetim Paneli - Animora</title>
     <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/style.css?v=4">
   </head>
   <body>
     <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -19,35 +16,52 @@
         <span class="visually-hidden">Animora</span>
       </a>
       <nav class="site-nav" aria-label="Ana navigasyon">
-        <a href="index.html">Ana Sayfa</a>
-        <a href="catalog.html">Anime</a>
-        <a href="manga-catalog.html">Manga</a>
-        <a href="profile.html">Profil</a>
+        <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="index.html#popular-anime" data-i18n="nav.discover">Keşfet</a>
+        <a href="catalog.html" data-i18n="nav.anime">Anime</a>
+        <a href="manga-catalog.html" data-i18n="nav.manga">Manga</a>
+        <a href="library.html" data-i18n="nav.library">Kütüphane</a>
+        <a href="profile.html" data-i18n="nav.profile">Profil</a>
       </nav>
     </header>
 
     <main id="main-content" class="admin-main">
-      <section id="admin-loading" class="admin-state" role="status" aria-live="polite">
-        Yönetici oturumu doğrulanıyor...
+      <!-- Giriş Kartı -->
+      <section id="admin-login-card" class="admin-card" style="max-width: 440px; margin: 48px auto;">
+        <p class="eyebrow">Animora Yönetim</p>
+        <h1 style="font-size: 1.9rem; margin: 6px 0 10px;">Admin Girişi</h1>
+        <p class="admin-card-hint">Ders/sunum amaçlı yerel yönetim paneli. Anime ekleyebilir, silebilir ve bilgisayardan MP4 video yükleyebilirsin.</p>
+        <form id="admin-login-form" class="admin-form" novalidate style="margin-top: 16px; display: flex; flex-direction: column; gap: 14px;">
+          <label for="admin-email" style="display: flex; flex-direction: column; gap: 6px;">E-posta
+            <input id="admin-email" type="email" autocomplete="username" placeholder="ornek@gmail.com" required style="width: 100%;">
+          </label>
+          <label for="admin-password" style="display: flex; flex-direction: column; gap: 6px;">Şifre
+            <input id="admin-password" type="password" autocomplete="current-password" placeholder="••••••••" required style="width: 100%;">
+          </label>
+          <button class="button button-primary" type="submit" style="width: 100%; margin-top: 4px;">Panele Giriş Yap</button>
+        </form>
+        <p id="admin-login-error" class="admin-video-progress" role="alert" hidden></p>
       </section>
 
-      <section id="admin-denied" class="admin-state" aria-labelledby="admin-denied-title" hidden>
-        <p class="eyebrow">403 - Erişim reddedildi</p>
-        <h1 id="admin-denied-title">Bu alan yönetici hesabına özeldir.</h1>
-        <p>Oturumunuz yok veya hesabınız yönetici rolüne sahip değil.</p>
-        <a class="button button-primary" href="auth.html">Giriş yap</a>
-        <a class="button button-secondary" href="index.html">Ana sayfaya dön</a>
+      <!-- Yetkisiz Kullanıcı Kartı (normal kullanıcı giriş yaptıysa) -->
+      <section id="admin-denied-card" class="admin-card" style="max-width: 480px; margin: 48px auto; text-align: center;" hidden>
+        <p class="eyebrow">403 — Yetkisiz Erişim</p>
+        <h1 style="font-size: 1.8rem; margin: 8px 0 10px;">Bu alan sadece yöneticiye özeldir.</h1>
+        <p id="admin-denied-copy" class="admin-card-hint">Giriş yaptığınız hesabın yönetici yetkisi bulunmuyor.</p>
+        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap;">
+          <a class="button button-primary" href="index.html">Ana Sayfaya Dön</a>
+          <button id="admin-switch-account" class="button button-secondary" type="button">Yönetici Girişi Yap</button>
+        </div>
       </section>
 
+      <!-- Admin Panel İçeriği -->
       <div id="admin-shell" class="admin-shell" hidden>
         <aside class="admin-sidebar" aria-label="Yönetim menüsü">
           <p class="eyebrow">Animora Yönetim</p>
           <nav class="admin-nav">
             <button type="button" class="admin-nav-button" data-admin-view="dashboard" aria-current="page">Genel bakış</button>
-            <button type="button" class="admin-nav-button" data-admin-view="content">Anime & Manga</button>
-            <button type="button" class="admin-nav-button" data-admin-view="taxonomy">Kategori & Tür</button>
-            <button type="button" class="admin-nav-button" data-admin-view="users">Kullanıcılar</button>
-            <button type="button" class="admin-nav-button" data-admin-view="moderation">Moderasyon</button>
+            <button type="button" class="admin-nav-button" data-admin-view="anime">Anime Yönetimi</button>
+            <button type="button" class="admin-nav-button" data-admin-view="videos">Video Yükle</button>
             <button type="button" class="admin-nav-button" data-admin-view="audit">İşlem kaydı</button>
           </nav>
         </aside>
@@ -61,12 +75,12 @@
             <button id="admin-logout" class="button button-secondary" type="button">Çıkış yap</button>
           </header>
 
+          <!-- Genel Bakış -->
           <section class="admin-view" data-admin-panel="dashboard">
             <div class="admin-stats" aria-label="Yönetim istatistikleri">
-              <article><strong id="admin-anime-count">24</strong><span>Anime</span></article>
-              <article><strong id="admin-manga-count">12</strong><span>Manga</span></article>
-              <article><strong id="admin-user-count">0</strong><span>Kullanıcı</span></article>
-              <article><strong id="admin-report-count">0</strong><span>Bekleyen bildirim</span></article>
+              <article><strong id="admin-anime-count">0</strong><span>Toplam Anime</span></article>
+              <article><strong id="admin-custom-anime-count">0</strong><span>Eklenen Anime</span></article>
+              <article><strong id="admin-video-count">0</strong><span>Yüklü Video</span></article>
             </div>
             <section class="admin-card">
               <h2>Son işlemler</h2>
@@ -74,83 +88,121 @@
             </section>
           </section>
 
-          <section class="admin-view" data-admin-panel="content" hidden>
-            <div class="admin-toolbar">
-              <label for="admin-content-search">İçerik ara
-                <input id="admin-content-search" type="search" placeholder="Ad veya tür">
-              </label>
-              <button id="admin-add-content" class="button button-primary" type="button">Yeni içerik</button>
-            </div>
+          <!-- Anime Yönetimi -->
+          <section class="admin-view" data-admin-panel="anime" hidden>
             <div class="admin-card">
-              <div id="admin-content-list" class="admin-table-wrap"></div>
-            </div>
-            <div class="admin-card">
-              <h2>Bölüm videosu yükle</h2>
-              <p class="admin-card-hint">Seçtiğin videoyu Supabase deposuna yükler ve izleme sayfasındaki bölüme bağlar. En fazla 50 MB (mp4, webm, ogg).</p>
-              <form id="admin-video-form" class="admin-form admin-video-form" novalidate>
-                <label for="admin-video-anime">Anime
-                  <select id="admin-video-anime" required></select>
+              <h2>Yeni Anime Ekle</h2>
+              <p class="admin-card-hint">Eklediğin anime anında Ana Sayfa, Katalog ve İzleme sayfasında görünür.</p>
+              <form id="admin-add-anime-form" class="admin-form" novalidate style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                <label for="new-anime-title">Anime Adı *
+                  <input id="new-anime-title" type="text" placeholder="Örn: Jujutsu Kaisen" required>
                 </label>
-                <label for="admin-video-episode">Bölüm
-                  <input id="admin-video-episode" type="number" min="1" value="1" required>
+                <label for="new-anime-genre">Tür
+                  <select id="new-anime-genre">
+                    <option value="Aksiyon">Aksiyon</option>
+                    <option value="Fantastik">Fantastik</option>
+                    <option value="Macera">Macera</option>
+                    <option value="Bilim kurgu">Bilim kurgu</option>
+                    <option value="Spor">Spor</option>
+                    <option value="Dram">Dram</option>
+                  </select>
                 </label>
-                <label for="admin-video-file">Video dosyası
-                  <input id="admin-video-file" type="file" accept="video/mp4,video/webm,video/ogg" required>
+                <label for="new-anime-year">Yıl
+                  <input id="new-anime-year" type="number" value="2026" min="1970" max="2030">
                 </label>
-                <button id="admin-video-submit" class="button button-primary" type="submit">Yükle ve bağla</button>
+                <label for="new-anime-episodes">Bölüm Sayısı
+                  <input id="new-anime-episodes" type="number" value="12" min="1" max="2000">
+                </label>
+                <label for="new-anime-rating">Puan (1-10)
+                  <input id="new-anime-rating" type="text" value="8.8">
+                </label>
+                <label for="new-anime-youtube">YouTube Video Linki (opsiyonel)
+                  <input id="new-anime-youtube" type="text" placeholder="https://www.youtube.com/watch?v=...">
+                </label>
+                <label for="new-anime-poster-url">Kapak URL (opsiyonel)
+                  <input id="new-anime-poster-url" type="url" placeholder="https://...">
+                </label>
+                <label for="new-anime-poster-file">veya Kapak Dosyası Seç (JPG/PNG)
+                  <input id="new-anime-poster-file" type="file" accept="image/*">
+                </label>
+                <label for="new-anime-desc" style="grid-column: 1 / -1;">Açıklama
+                  <textarea id="new-anime-desc" rows="2" placeholder="Kısa konu özeti..."></textarea>
+                </label>
+                <div style="grid-column: 1 / -1;">
+                  <button class="button button-primary" type="submit">Anime Ekle</button>
+                </div>
               </form>
-              <p id="admin-video-progress" class="admin-video-progress" role="status" aria-live="polite" hidden></p>
-              <div id="admin-video-list" class="admin-table-wrap"></div>
+              <p id="admin-add-anime-status" class="admin-video-progress" role="status" aria-live="polite" hidden></p>
             </div>
-          </section>
 
-          <section class="admin-view" data-admin-panel="taxonomy" hidden>
-            <div class="admin-grid-two">
-              <form id="admin-category-form" class="admin-card admin-form" novalidate>
-                <h2>Kategoriler</h2>
-                <label for="admin-category-name">Kategori adı</label>
-                <input id="admin-category-name" maxlength="40" required>
-                <button class="button button-primary" type="submit">Kategori ekle</button>
-              </form>
-              <form id="admin-genre-form" class="admin-card admin-form" novalidate>
-                <h2>Türler</h2>
-                <label for="admin-genre-name">Tür adı</label>
-                <input id="admin-genre-name" maxlength="40" required>
-                <button class="button button-primary" type="submit">Tür ekle</button>
-              </form>
-            </div>
-            <div class="admin-card">
-              <h2>Mevcut seçenekler</h2>
-              <div id="admin-taxonomy-list" class="taxonomy-list"></div>
-            </div>
-          </section>
-
-          <section class="admin-view" data-admin-panel="users" hidden>
             <div class="admin-card">
               <div class="admin-toolbar">
-                <label for="admin-user-search">Kullanıcı ara
-                  <input id="admin-user-search" type="search" placeholder="Ad veya e-posta">
+                <label for="admin-anime-search">Anime ara
+                  <input id="admin-anime-search" type="search" placeholder="Ad veya tür">
                 </label>
               </div>
-              <div id="admin-user-list" class="admin-table-wrap"></div>
+              <div id="admin-anime-table-wrap" class="admin-table-wrap"></div>
             </div>
           </section>
 
-          <section class="admin-view" data-admin-panel="moderation" hidden>
+          <!-- Video Yükle -->
+          <section class="admin-view" data-admin-panel="videos" hidden>
             <div class="admin-card">
-              <h2>Raporlanan yorumlar</h2>
-              <div id="admin-moderation-list" class="moderation-list"></div>
+              <h2>Bilgisayardan Lokal Video Yükle (MP4 / WebM / OGG)</h2>
+              <p class="admin-card-hint">Seçtiğin video dosyası tarayıcı içi <strong>IndexedDB</strong> deposuna kaydedilir ve seçili bölümde doğrudan <strong>lokalden</strong> oynatılır.</p>
+              <form id="admin-local-video-form" class="admin-form admin-video-form" novalidate>
+                <label for="admin-local-anime">Anime
+                  <select id="admin-local-anime" required></select>
+                </label>
+                <label for="admin-local-season">Sezon
+                  <input id="admin-local-season" type="number" min="1" value="1" required>
+                </label>
+                <label for="admin-local-episode">Bölüm
+                  <input id="admin-local-episode" type="number" min="1" value="1" required>
+                </label>
+                <label for="admin-local-file">Video Dosyası Seç
+                  <input id="admin-local-file" type="file" accept="video/mp4,video/webm,video/ogg" required>
+                </label>
+                <button class="button button-primary" type="submit">Lokalden Yükle ve Bağla</button>
+              </form>
+              <p id="admin-local-file-info" class="admin-card-hint" style="margin-top:8px;"></p>
+              <p id="admin-local-status" class="admin-video-progress" role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="admin-card">
+              <h2>YouTube veya MP4 Linki Bağla</h2>
+              <p class="admin-card-hint">Herhangi bir YouTube linkini veya doğrudan .mp4 URL'sini seçili bölüme bağla.</p>
+              <form id="admin-url-video-form" class="admin-form admin-video-form" novalidate>
+                <label for="admin-url-anime">Anime
+                  <select id="admin-url-anime" required></select>
+                </label>
+                <label for="admin-url-episode">Bölüm
+                  <input id="admin-url-episode" type="number" min="1" value="1" required>
+                </label>
+                <label for="admin-url-input">YouTube veya MP4 Linki
+                  <input id="admin-url-input" type="url" placeholder="https://www.youtube.com/watch?v=..." required>
+                </label>
+                <label for="admin-url-label">Açıklama (opsiyonel)
+                  <input id="admin-url-label" type="text" placeholder="Örn: 1. Bölüm Fragman">
+                </label>
+                <button class="button button-primary" type="submit">Linki Bağla</button>
+              </form>
+              <p id="admin-url-status" class="admin-video-progress" role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="admin-card">
+              <h2>Yüklü Videolar (İzle / Sil)</h2>
+              <div id="admin-videos-table-wrap" class="admin-table-wrap"></div>
             </div>
           </section>
 
+          <!-- İşlem Kaydı -->
           <section class="admin-view" data-admin-panel="audit" hidden>
             <div class="admin-card">
-              <h2>Değiştirilemez işlem kaydı</h2>
+              <h2>İşlem kaydı</h2>
               <div id="admin-audit-list" class="admin-table-wrap"></div>
             </div>
           </section>
-
-          <p id="admin-status" class="admin-status" role="status" aria-live="polite" hidden></p>
         </div>
       </div>
     </main>
@@ -161,10 +213,13 @@
         <span class="visually-hidden">Animora</span>
       </a>
       <p>Yetkili Animora yönetim alanı.</p>
+      <p class="developer-credit"><span class="dev-tag">&lt;/&gt;</span> Developed by <strong class="dev-name">Ceren Kayhan</strong></p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="src/js/i18n.js" defer></script>
-    <script src="src/js/app.js" defer></script>
+    <script src="src/js/video-store.js" defer></script>
+    <script src="src/js/anime-data.js" defer></script>
+    <script src="src/js/admin-site.js" defer></script>
   </body>
 </html>

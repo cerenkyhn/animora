@@ -1,243 +1,114 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="tr">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta
-      name="description"
-      content="Animora: anime ve manga icin kesif, takip ve kisisel liste deneyimi."
-    >
-    <title>Animora</title>
-    <link rel="canonical" href="https://cerenkyhn.github.io/animora/">
+    <meta name="description" content="Animora: Attack on Titan, Berserk, Solo Leveling, Frieren ve daha fazlasını izle ve keşfet.">
+    <title>Animora — Anime & Manga İzleme Platformu</title>
     <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/style.css?v=2">
   </head>
   <body>
-    <a class="skip-link" href="#main-content" data-i18n="skip">İçeriğe geç</a>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
     <header class="site-header">
-      <a class="brand" href="#main-content" aria-label="Animora ana sayfası">
-        <img
-          class="brand-logo"
-          src="assets/images/animora-logo.svg"
-          alt=""
-          width="154"
-          height="40"
-        >
+      <a class="brand" href="index.html" aria-label="Animora ana sayfası">
+        <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
         <span class="visually-hidden">Animora</span>
       </a>
       <nav class="site-nav" aria-label="Ana navigasyon">
-        <a href="#featured">Keşfet</a>
-        <a href="catalog.html">Anime</a>
-        <a href="manga-catalog.html">Manga</a>
-        <a href="premium.html">Premium</a>
-        <a href="auth.html">Giriş Yap</a>
+        <a href="index.html" aria-current="page" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="#popular-anime" data-i18n="nav.discover">Keşfet</a>
+        <a href="catalog.html" data-i18n="nav.anime">Anime</a>
+        <a href="manga-catalog.html" data-i18n="nav.manga">Manga</a>
+        <a href="library.html" data-i18n="nav.library">Kütüphane</a>
+        <a href="profile.html" data-i18n="nav.profile">Profil</a>
       </nav>
     </header>
 
     <main id="main-content">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-content">
-          <p class="eyebrow" data-i18n="home.heroEyebrow">Anime ve manga dünyası</p>
-          <h1 id="hero-title" data-i18n="home.heroTitle">Yeni dünyalar keşfet.</h1>
-          <p class="hero-copy" data-i18n="home.heroCopy">
-            Animora ile favori içeriklerini bul, takip et ve kendi kütüphaneni oluştur.
-          </p>
-          <div class="hero-actions" aria-label="Birincil işlemler">
-            <a class="button button-primary" href="#featured" data-i18n="home.discover">İçerikleri keşfet</a>
-            <a class="button button-secondary" href="#popular-anime" data-i18n="home.popularAnime">Popüler anime</a>
+        <div class="anime-hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow" data-i18n="home.heroEyebrow">Öne Çıkanlar • 2026</p>
+            <h1 id="hero-title" data-i18n="home.heroTitle">DAN DA DAN, Attack on Titan, Berserk ve daha fazlası.</h1>
+            <p class="hero-copy" data-i18n="home.heroCopy">
+              Gerçek anime kapakları, yerel MP4 oynatma (DAN DA DAN Opening) ve YouTube destekli hibrit oynatıcı ile favori serilerini hemen izle.
+            </p>
+            <div class="hero-actions" aria-label="Birincil işlemler">
+              <a class="button button-primary" href="watch.html?anime=dandadan&episode=1" data-i18n="home.watchDandadan">DAN DA DAN İzle (Yerel)</a>
+              <a class="button button-secondary" href="watch.html?anime=attack-on-titan&episode=1" data-i18n="home.watchAot">Attack on Titan İzle</a>
+              <a class="button button-secondary" href="watch.html?anime=berserk&episode=1" data-i18n="home.watchBerserk">Berserk İzle</a>
+            </div>
+          </div>
+          <div class="anime-hero-posters" aria-label="Öne çıkan anime kapakları">
+            <a href="watch.html?anime=dandadan&episode=1" title="DAN DA DAN (Yerel MP4) izle">
+              <img src="assets/images/posters/dandadan.jpg" alt="DAN DA DAN kapak görseli">
+            </a>
+            <a href="watch.html?anime=attack-on-titan&episode=1" title="Attack on Titan izle">
+              <img src="assets/images/posters/attack-on-titan.jpg" alt="Attack on Titan kapak görseli">
+            </a>
           </div>
         </div>
       </section>
 
-      <nav class="category-nav" aria-label="İçerik kategorileri">
-        <a href="#featured">Tümü</a>
-        <a href="#popular-anime">Anime</a>
-        <a href="manga-catalog.html">Manga</a>
-        <a href="#new-content">Yeni eklenenler</a>
+      <nav class="category-nav" aria-label="Popüler türler">
+        <a href="#popular-anime" class="is-active" data-genre-pill="all">Tümü</a>
+        <a href="#popular-anime" data-genre-pill="Aksiyon">Aksiyon</a>
+        <a href="#popular-anime" data-genre-pill="Fantastik">Fantastik</a>
+        <a href="#popular-anime" data-genre-pill="Macera">Macera</a>
+        <a href="#popular-anime" data-genre-pill="Bilim kurgu">Bilim kurgu</a>
+        <a href="#popular-anime" data-genre-pill="Spor">Spor</a>
+        <a href="#popular-anime" data-genre-pill="Dram">Dram</a>
       </nav>
 
-      <section id="global-search" class="global-search" aria-labelledby="global-search-title">
-        <div class="section-heading">
+      <section id="popular-anime" class="showcase" aria-labelledby="popular-title">
+        <div class="section-heading showcase-heading">
           <div>
-            <p class="eyebrow">Genel arama</p>
-            <h2 id="global-search-title">Animora'da bul</h2>
+            <p class="eyebrow">İzlemeye hazır</p>
+            <h2 id="popular-title">Popüler Animeler</h2>
           </div>
+          <p id="home-result-count" class="result-count" aria-live="polite"></p>
         </div>
-        <form id="global-search-form" class="global-search-form" role="search">
+
+        <form class="global-search-form" role="search" onsubmit="return false;">
           <div class="global-search-query">
-            <label for="global-search-input">Başlık, tür veya açıklama ara</label>
-            <input id="global-search-input" name="q" type="search" autocomplete="off" placeholder="Örneğin: macera, gökyüzü, manga">
+            <label for="home-search-input">Anime ara</label>
+            <input id="home-search-input" type="search" autocomplete="off" placeholder="Örn: Attack on Titan, Berserk, Solo Leveling, Frieren...">
           </div>
           <div>
-            <label for="global-type-filter">İçerik türü</label>
-            <select id="global-type-filter" name="type">
+            <label for="home-genre-filter">Tür</label>
+            <select id="home-genre-filter">
               <option value="all">Tümü</option>
-              <option value="anime">Anime</option>
-              <option value="manga">Manga</option>
-            </select>
-          </div>
-          <div>
-            <label for="global-genre-filter">Tür</label>
-            <select id="global-genre-filter" name="genre">
-              <option value="all">Tümü</option>
-              <option value="Macera">Macera</option>
-              <option value="Fantastik">Fantastik</option>
-              <option value="Spor">Spor</option>
-              <option value="Bilim kurgu">Bilim kurgu</option>
               <option value="Aksiyon">Aksiyon</option>
+              <option value="Fantastik">Fantastik</option>
+              <option value="Macera">Macera</option>
+              <option value="Bilim kurgu">Bilim kurgu</option>
+              <option value="Spor">Spor</option>
               <option value="Dram">Dram</option>
-              <option value="Romantik">Romantik</option>
-              <option value="Gizem">Gizem</option>
-              <option value="Komedi">Komedi</option>
-            </select>
-          </div>
-          <div>
-            <label for="global-sort">Sıralama</label>
-            <select id="global-sort" name="sort">
-              <option value="popular">Popülerlik</option>
-              <option value="rating">Puana göre</option>
-              <option value="date">Yeni tarihe göre</option>
-              <option value="title">Başlık</option>
             </select>
           </div>
         </form>
-        <div class="global-search-status">
-          <p id="global-result-count" aria-live="polite"></p>
-        </div>
-        <div id="global-search-grid" class="content-grid"></div>
-        <div id="global-search-empty" class="catalog-empty" hidden>
+
+        <div id="real-popular-grid" class="real-anime-grid"></div>
+        <div id="home-search-empty" class="catalog-empty" hidden>
           <h3>Sonuç bulunamadı</h3>
-          <p>Başlığı, türünü veya arama terimini değiştirerek yeniden dene.</p>
+          <p>Farklı bir anime adı veya tür seçerek yeniden dene.</p>
         </div>
-        <nav id="global-search-pagination" class="catalog-pagination" aria-label="Genel arama sayfaları"></nav>
-      </section>
-
-      <section id="featured" class="showcase" aria-labelledby="featured-title">
-        <div class="section-heading showcase-heading">
-          <div>
-            <p class="eyebrow" data-i18n="home.featuredEyebrow">Bu hafta öne çıkanlar</p>
-            <h2 id="featured-title" data-i18n="home.featuredTitle">Keşfe hazır seçkiler</h2>
-          </div>
-          <div class="showcase-controls" aria-label="Öne çıkan içerik kontrolü">
-            <button class="showcase-button" type="button" data-showcase-prev aria-label="Önceki öne çıkan içerik">←</button>
-            <button class="showcase-button" type="button" data-showcase-next aria-label="Sonraki öne çıkan içerik">→</button>
-          </div>
-        </div>
-        <div class="showcase-track" data-showcase-track aria-label="Öne çıkan içerikler">
-          <article class="showcase-card showcase-card-primary">
-            <span class="content-tag">Anime</span>
-            <h3>Yeni serilere başlamaya hazır ol.</h3>
-            <p>Türüne göre seçilmiş önerileri keşfet.</p>
-            <a class="card-link" href="catalog.html">Animeyi incele</a>
-          </article>
-          <article class="showcase-card">
-            <span class="content-tag">Manga</span>
-            <h3>Bir sonraki okuma favorini bul.</h3>
-            <p>Popüler serilerden yeni bölümlere göz at.</p>
-            <a class="card-link" href="manga-catalog.html">Mangayı incele</a>
-          </article>
-          <article class="showcase-card">
-            <span class="content-tag">Kütüphane</span>
-            <h3>İlerlemeni tek yerde tut.</h3>
-            <p>İzlediklerini ve okuduklarını kişiselleştir.</p>
-            <a class="card-link" href="#premium">Listeyi yönet</a>
-          </article>
-        </div>
-      </section>
-
-      <section id="popular-anime" class="catalog-section" aria-labelledby="anime-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow" data-i18n="home.animeEyebrow">Anime</p>
-            <h2 id="anime-title" data-i18n="home.animeTitle">Popüler anime</h2>
-          </div>
-          <a class="section-link" href="manga-catalog.html">Tümünü keşfet</a>
-        </div>
-        <div class="content-grid">
-          <article class="content-card"><a class="content-card-link" href="anime-detail.html?anime=gokyuzu-mirasi"><span class="poster poster-one" aria-hidden="true">01</span><h3>Gökyüzü Mirası</h3><p>Macera • 24 bölüm</p></a></article>
-          <article class="content-card"><a class="content-card-link" href="anime-detail.html?anime=gece-akademisi"><span class="poster poster-two" aria-hidden="true">02</span><h3>Gece Akademisi</h3><p>Fantastik • Devam ediyor</p></a></article>
-          <article class="content-card"><a class="content-card-link" href="anime-detail.html?anime=son-spor"><span class="poster poster-three" aria-hidden="true">03</span><h3>Son Spor</h3><p>Spor • 12 bölüm</p></a></article>
-          <article class="content-card"><a class="content-card-link" href="anime-detail.html?anime=zamanin-yankisi"><span class="poster poster-four" aria-hidden="true">04</span><h3>Zamanın Yankısı</h3><p>Bilim kurgu • 12 bölüm</p></a></article>
-        </div>
-      </section>
-
-      <section id="popular-manga" class="catalog-section" aria-labelledby="manga-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow" data-i18n="home.mangaEyebrow">Manga</p>
-            <h2 id="manga-title" data-i18n="home.mangaTitle">Popüler manga</h2>
-          </div>
-          <a class="section-link" href="#featured">Tümünü keşfet</a>
-        </div>
-        <div class="content-grid">
-          <article class="content-card"><a class="content-card-link" href="manga-detail.html?manga=mor-sehir"><span class="poster poster-four" aria-hidden="true">A1</span><h3>Mor Şehir</h3><p>Dram • 48 bölüm</p></a></article>
-          <article class="content-card"><a class="content-card-link" href="manga-detail.html?manga=ay-isigi-notlari"><span class="poster poster-one" aria-hidden="true">A2</span><h3>Ay Işığı Notları</h3><p>Romantik • 32 bölüm</p></a></article>
-          <article class="content-card"><a class="content-card-link" href="manga-detail.html?manga=son-gardiyan"><span class="poster poster-three" aria-hidden="true">A3</span><h3>Son Gardiyan</h3><p>Aksiyon • 64 bölüm</p></a></article>
-          <article class="content-card"><a class="content-card-link" href="manga-detail.html?manga=karanlik-bahce"><span class="poster poster-two" aria-hidden="true">A4</span><h3>Karanlık Bahçe</h3><p>Gizem • 24 bölüm</p></a></article>
-        </div>
-      </section>
-
-      <section id="new-content" class="catalog-section" aria-labelledby="new-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow" data-i18n="home.newEyebrow">Güncel</p>
-            <h2 id="new-title" data-i18n="home.newTitle">Yeni eklenenler</h2>
-          </div>
-          <a class="section-link" href="#featured">Yeni içerikler</a>
-        </div>
-        <div class="content-grid">
-          <article class="content-card"><span class="poster poster-two" aria-hidden="true">Y1</span><h3>Sesin Ardında</h3><p>Yeni sezon • Anime</p></article>
-          <article class="content-card"><span class="poster poster-three" aria-hidden="true">Y2</span><h3>Uçan Şato</h3><p>Yeni bölüm • Manga</p></article>
-          <article class="content-card"><span class="poster poster-four" aria-hidden="true">Y3</span><h3>Mavi Kompas</h3><p>Yeni seri • Anime</p></article>
-          <article class="content-card"><span class="poster poster-one" aria-hidden="true">Y4</span><h3>İlk Gölge</h3><p>Yeni seri • Manga</p></article>
-        </div>
-      </section>
-
-      <section id="recommendations" class="recommendation-section" aria-labelledby="recommendation-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow" data-i18n="home.recommendationsEyebrow">Senin için seçildi</p>
-            <h2 id="recommendation-title" data-i18n="home.recommendationsTitle">Kişisel öneriler</h2>
-          </div>
-          <a class="section-link" href="catalog.html">Kataloğu keşfet</a>
-        </div>
-        <p id="recommendation-summary" class="recommendation-summary">İzleme, okuma ve kütüphane tercihlerine göre öneriler hazırlanır.</p>
-        <div id="recommendation-grid" class="content-grid"></div>
-      </section>
-
-      <section id="release-calendar" class="release-section" aria-labelledby="release-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow" data-i18n="home.releaseEyebrow">Yayın takvimi</p>
-            <h2 id="release-title" data-i18n="home.releaseTitle">Yaklaşan bölüm ve seri haberleri</h2>
-          </div>
-          <button id="notification-toggle" class="button button-secondary" type="button" aria-pressed="false">
-            Bildirimleri aç
-          </button>
-        </div>
-        <div id="release-calendar-list" class="release-list" aria-live="polite"></div>
-        <p id="notification-status" class="notification-status" role="status" aria-live="polite" hidden></p>
-      </section>
-
-      <section id="premium" class="premium-panel" aria-labelledby="premium-title">
-        <div>
-          <p class="eyebrow">Premium deneyim</p>
-          <h2 id="premium-title">Daha fazla seni bekliyor.</h2>
-        </div>
-        <p>Kişisel listelerini, izleme geçmişini ve önerilerini tek yerde yönetmek için premium alanı açılacak.</p>
-        <a class="button button-primary" href="premium.html">Premium seçeneklerini görüntüle</a>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand" href="#main-content" aria-label="Animora ana sayfasına dön">
+      <a class="brand" href="index.html" aria-label="Animora ana sayfasına dön">
         <img class="brand-logo" src="assets/images/animora-logo.svg" alt="" width="154" height="40">
         <span class="visually-hidden">Animora</span>
       </a>
-      <p>Anime ve manga keşfi için kişisel bir deneyim.</p>
+      <p>Animora — Anime ve manga keşfi için kişisel platform.</p>
+      <p class="developer-credit"><span class="dev-tag">&lt;/&gt;</span> Developed by <strong class="dev-name">Ceren Kayhan</strong></p>
     </footer>
 
     <script src="src/js/i18n.js" defer></script>
-    <script src="src/js/app.js" defer></script>
+    <script src="src/js/library-store.js" defer></script>
+    <script src="src/js/anime-data.js" defer></script>
+    <script src="src/js/anime-site.js" defer></script>
   </body>
 </html>

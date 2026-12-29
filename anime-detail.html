@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="tr">
   <head>
     <meta charset="UTF-8">
@@ -6,7 +6,7 @@
     <meta name="description" content="Animora anime detay sayfası: özet, puan, karakterler ve ilgili içerikler.">
     <title>Anime Detayı - Animora</title>
     <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/style.css?v=2">
   </head>
   <body>
     <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -16,10 +16,12 @@
         <span class="visually-hidden">Animora</span>
       </a>
       <nav class="site-nav" aria-label="Ana navigasyon">
-        <a href="index.html#featured">Keşfet</a>
-        <a href="catalog.html" aria-current="page">Anime</a>
-        <a href="manga-catalog.html">Manga</a>
-        <a href="index.html#premium">Premium</a>
+        <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="index.html#popular-anime" data-i18n="nav.discover">Keşfet</a>
+        <a href="catalog.html" aria-current="page" data-i18n="nav.anime">Anime</a>
+        <a href="manga-catalog.html" data-i18n="nav.manga">Manga</a>
+        <a href="library.html" data-i18n="nav.library">Kütüphane</a>
+        <a href="profile.html" data-i18n="nav.profile">Profil</a>
       </nav>
     </header>
 
@@ -141,9 +143,12 @@
         <span class="visually-hidden">Animora</span>
       </a>
       <p>Anime ve manga keşfi için kişisel bir deneyim.</p>
+      <p class="developer-credit"><span class="dev-tag">&lt;/&gt;</span> Developed by <strong class="dev-name">Ceren Kayhan</strong></p>
     </footer>
 
     <script src="src/js/i18n.js" defer></script>
-    <script src="src/js/app.js" defer></script>
+    <script src="src/js/library-store.js" defer></script>
+    <script src="src/js/anime-data.js" defer></script>
+    <script src="src/js/anime-site.js" defer></script>
   </body>
 </html>

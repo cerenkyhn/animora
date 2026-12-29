@@ -1,0 +1,87 @@
+// Animora — Merkezi Gerçek Manga Kataloğu (MangaDex API + Yerel Kapak Yedekli)
+window.ANIMORA_MANGA_LIST = [
+  {
+    slug: "berserk",
+    title: "Berserk",
+    author: "Kentaro Miura",
+    genre: "Fantastik",
+    category: "Seinen",
+    year: "1989",
+    status: "Devam ediyor",
+    chapters: 376,
+    rating: "9.5",
+    poster: "assets/images/manga/berserk.jpg",
+    mangadexId: "801513ba-a712-498c-8f57-cae55b38cc92",
+    description: "Kara Kılıç Ustası Guts'ın dev kılıcı Dragonslayer ile kaderine, havarilere ve karanlık dünyaya karşı verdiği efsanevi mücadele."
+  },
+  {
+    slug: "vagabond",
+    title: "Vagabond",
+    author: "Takehiko Inoue",
+    genre: "Aksiyon",
+    category: "Seinen",
+    year: "1998",
+    status: "Devam ediyor",
+    chapters: 327,
+    rating: "9.3",
+    poster: "assets/images/manga/vagabond.jpg",
+    mangadexId: "d1a9fdeb-f713-407f-960c-8326b586e6fd",
+    description: "Efsanevi samuray Miyamoto Musashi'nin gerçek hayatından uyarlanan, kılıç ustalığı ve içsel aydınlanma yolculuğu."
+  },
+  {
+    slug: "vinland-saga",
+    title: "Vinland Saga",
+    author: "Makoto Yukimura",
+    genre: "Aksiyon",
+    category: "Seinen",
+    year: "2005",
+    status: "Devam ediyor",
+    chapters: 215,
+    rating: "9.1",
+    poster: "assets/images/manga/vinland-saga.jpg",
+    mangadexId: "5d1fc77e-706a-4fc5-bea8-486c9be54526",
+    description: "Viking çağında babasının intikamını almak isteyen Thorfinn'in savaşın anlamını ve gerçek bir savaşçının ne olduğunu keşfetme hikayesi."
+  },
+  {
+    slug: "attack-on-titan",
+    title: "Attack on Titan",
+    author: "Hajime Isayama",
+    genre: "Aksiyon",
+    category: "Shōnen",
+    year: "2009",
+    status: "Tamamlandı",
+    chapters: 139,
+    rating: "8.8",
+    poster: "assets/images/manga/attack-on-titan.jpg",
+    mangadexId: "304ceac3-8cdb-4fe7-acf7-2b6ff7a60613",
+    description: "Dev duvarların ardında sıkışan insanlık, duvarları aşan Titanlara ve gerçeğin kendisine karşı amansız bir savaşa girer."
+  },
+  {
+    slug: "solo-leveling",
+    title: "Solo Leveling",
+    author: "Chugong / Dubu",
+    genre: "Fantastik",
+    category: "Shōnen",
+    year: "2018",
+    status: "Tamamlandı",
+    chapters: 200,
+    rating: "8.7",
+    poster: "assets/images/manga/solo-leveling.jpg",
+    mangadexId: "32d76d19-8a05-4db0-9fc2-e0b0648fe9d0",
+    description: "Dünyanın en zayıf avcısı Sung Jin-Woo'nun gizemli bir sistem sayesinde Gölge Hükümdarı'na dönüşümünü anlatan tam renkli webtoon."
+  },
+  {
+    slug: "chainsaw-man",
+    title: "Chainsaw Man",
+    author: "Tatsuki Fujimoto",
+    genre: "Aksiyon",
+    category: "Shōnen",
+    year: "2018",
+    status: "Devam ediyor",
+    chapters: 190,
+    rating: "8.8",
+    poster: "assets/images/manga/chainsaw-man.jpg",
+    mangadexId: "a77742b1-befd-49a4-bff5-1ad4e6b0ef7b",
+    description: "Şeytan köpeği Pochita ile birleşen Denji, Testere Adam'a dönüşerek şeytan avcıları dünyasında kaotik bir hayatın içine atılır."
+  }
+];

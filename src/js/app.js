@@ -1380,11 +1380,41 @@ if (watchPage) {
   const content = document.querySelector("#watch-content");
   const empty = document.querySelector("#watch-empty");
   const player = document.querySelector("#watch-player");
+  const youtubeFrame = document.querySelector("#watch-youtube");
   const playerError = document.querySelector("#watch-player-error");
   const source = document.querySelector("#watch-video-source");
-  const demoVideoSource = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+  const modeYoutubeBtn = document.querySelector("#watch-mode-youtube");
+  const modeLocalBtn = document.querySelector("#watch-mode-local");
+  const sourceNote = document.querySelector("#watch-source-note");
+  const sourceTitle = document.querySelector("#source-title");
+  const demoVideoSource = "assets/videos/demo-episode.mp4";
+  const customVideosKey = "animora-custom-videos";
   const progressKey = "animora-watch-progress";
   const historyKey = "animora-watch-history";
+
+  const animoraYouTubeMap = {
+    "gokyuzu-mirasi": { id: "Iwr1aLEDpe4", label: "Frieren: Beyond Journey's End — Resmi Fragman" },
+    "gece-akademisi": { id: "YvGSK8mIlt8", label: "Solo Leveling — Resmi Fragman" },
+    "son-spor": { id: "HQbje4M1UL0", label: "Haikyu!! — Resmi Fragman" },
+    "zamanin-yankisi": { id: "twsR63qcDSk", label: "Steins;Gate — Resmi Fragman" },
+    "demir-yollar": { id: "3xNH23QkNpk", label: "Attack on Titan: THE LAST ATTACK — Resmi Fragman" },
+    "bir-yaz-anisi": { id: "BUfSen2rYQs", label: "Violet Evergarden: The Movie — Resmi Fragman" },
+    "ay-sirri": { id: "H6dkuEdzaFY", label: "Berserk: Memorial Edition — Resmi Fragman" },
+    "lastik-sampiyonu": { id: "IVsII3dLbWc", label: "Blue Lock — Resmi Fragman 2" },
+    "nexus-0": { id: "ax5YUmkWf_Y", label: "Cyberpunk: Edgerunners — Resmi Fragman" },
+    "mor-bahar": { id: "9TRemrRaPjc", label: "Berserk (1997) — Opening (HD)" }
+  };
+
+  const extractYouTubeId = (value) => {
+    if (!value || typeof value !== "string") return "";
+    const trimmed = value.trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+    const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    return match ? match[1] : "";
+  };
+
+  const buildYouTubeEmbedUrl = (videoId) =>
+    `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0&modestbranding=1`;
 
   const readJson = (key, fallback) => {
     try {
@@ -1451,35 +1481,99 @@ if (watchPage) {
     document.querySelector("#watch-episode-label").textContent = `Bölüm ${episode} / ${selected.episodeCount}`;
     document.querySelector("#episode-count").textContent = `${selected.episodeCount} bölüm`;
 
+    const showLocalVideo = (url, label) => {
+      playerError.hidden = true;
+      if (youtubeFrame) {
+        youtubeFrame.hidden = true;
+        youtubeFrame.src = "";
+      }
+      player.hidden = false;
+      source.src = url;
+      player.load();
+      if (modeLocalBtn) modeLocalBtn.setAttribute("aria-pressed", "true");
+      if (modeYoutubeBtn) modeYoutubeBtn.setAttribute("aria-pressed", "false");
+      if (sourceTitle) sourceTitle.textContent = "Yerel Demo Video";
+      if (sourceNote) sourceNote.textContent = label || "Yerel demo video (assets/videos/demo-episode.mp4) oynatılıyor.";
+    };
+
+    const showYouTubeVideo = (videoId, label) => {
+      playerError.hidden = true;
+      player.pause();
+      player.hidden = true;
+      if (youtubeFrame) {
+        youtubeFrame.hidden = false;
+        youtubeFrame.src = buildYouTubeEmbedUrl(videoId);
+      }
+      if (modeYoutubeBtn) modeYoutubeBtn.setAttribute("aria-pressed", "true");
+      if (modeLocalBtn) modeLocalBtn.setAttribute("aria-pressed", "false");
+      if (sourceTitle) sourceTitle.textContent = "YouTube Kaynağı";
+      if (sourceNote) sourceNote.textContent = label || `Bu bölüm YouTube üzerinden oynatılıyor (ID: ${videoId}).`;
+    };
+
     const applyEpisodeVideo = async () => {
-      let videoUrl = demoVideoSource;
-      try {
-        const params = new URLSearchParams({
-          anime_slug: `eq.${selected.slug}`,
-          episode: `eq.${episode}`,
-          select: "video_url",
-          limit: "1"
-        });
-        const response = await fetch(
-          `${animoraSupabaseUrl}/rest/v1/anime_videos?${params.toString()}`,
-          {
-            headers: {
-              apikey: animoraSupabaseKey,
-              Authorization: `Bearer ${animoraSupabaseKey}`
+      const customMap = readJson(customVideosKey, {});
+      const customKey = `${selected.slug}:${episode}`;
+      const customEntry = customMap && typeof customMap === "object" ? customMap[customKey] : null;
+      const preset = animoraYouTubeMap[selected.slug] || null;
+      let activeVideoUrl = customEntry?.url || "";
+      let activeLabel = customEntry?.label || preset?.label || "";
+      let ytId = extractYouTubeId(activeVideoUrl) || (preset ? preset.id : "");
+      let directMp4Url = activeVideoUrl && !extractYouTubeId(activeVideoUrl) ? activeVideoUrl : demoVideoSource;
+
+      if (!activeVideoUrl) {
+        try {
+          const params = new URLSearchParams({
+            anime_slug: `eq.${selected.slug}`,
+            episode: `eq.${episode}`,
+            select: "video_url",
+            limit: "1"
+          });
+          const response = await fetch(
+            `${animoraSupabaseUrl}/rest/v1/anime_videos?${params.toString()}`,
+            {
+              headers: {
+                apikey: animoraSupabaseKey,
+                Authorization: `Bearer ${animoraSupabaseKey}`
+              }
+            }
+          );
+          if (response.ok) {
+            const rows = await response.json();
+            if (Array.isArray(rows) && rows[0] && rows[0].video_url) {
+              const remoteUrl = rows[0].video_url;
+              const remoteYtId = extractYouTubeId(remoteUrl);
+              if (remoteYtId) {
+                ytId = remoteYtId;
+                activeLabel = "Supabase ile bağlanan YouTube kaynağı oynatılıyor.";
+              } else {
+                directMp4Url = remoteUrl;
+                activeLabel = "Supabase deposundaki video oynatılıyor.";
+              }
             }
           }
-        );
-        if (response.ok) {
-          const rows = await response.json();
-          if (Array.isArray(rows) && rows[0] && rows[0].video_url) {
-            videoUrl = rows[0].video_url;
-          }
+        } catch {
+          // Ağ hatası durumunda YouTube veya yerel demo kaynağı kullanılır.
         }
-      } catch {
-        // Ağ hatası durumunda lisanslı demo kaynağı kullanılır.
       }
-      source.src = videoUrl;
-      player.load();
+
+      if (modeYoutubeBtn) {
+        modeYoutubeBtn.hidden = !ytId;
+        modeYoutubeBtn.onclick = () => {
+          if (ytId) showYouTubeVideo(ytId, activeLabel);
+        };
+      }
+      if (modeLocalBtn) {
+        modeLocalBtn.hidden = false;
+        modeLocalBtn.onclick = () => showLocalVideo(directMp4Url, "Yerel demo video oynatılıyor (çevrimdışı uyumlu).");
+      }
+
+      if (customEntry?.url && !extractYouTubeId(customEntry.url)) {
+        showLocalVideo(directMp4Url, activeLabel || "Özel MP4 bağlantısı oynatılıyor.");
+      } else if (ytId && youtubeFrame) {
+        showYouTubeVideo(ytId, activeLabel);
+      } else {
+        showLocalVideo(directMp4Url, activeLabel);
+      }
     };
     applyEpisodeVideo();
 
@@ -2294,15 +2388,111 @@ if (adminShell) {
   const videoProgress = document.querySelector("#admin-video-progress");
   const videoList = document.querySelector("#admin-video-list");
 
-  const populateVideoSelect = () => {
-    if (!videoAnimeSelect || videoAnimeSelect.options.length) return;
-    animoraVideoCatalog.forEach((anime) => {
-      const option = document.createElement("option");
-      option.value = anime.slug;
-      option.textContent = anime.title;
-      videoAnimeSelect.append(option);
-    });
+  const urlVideoForm = document.querySelector("#admin-url-video-form");
+  const urlVideoAnimeSelect = document.querySelector("#admin-url-video-anime");
+  const urlVideoEpisodeInput = document.querySelector("#admin-url-video-episode");
+  const urlVideoInput = document.querySelector("#admin-url-video-input");
+  const urlVideoLabelInput = document.querySelector("#admin-url-video-label");
+  const urlVideoStatus = document.querySelector("#admin-url-video-status");
+  const urlVideoList = document.querySelector("#admin-url-video-list");
+  const customVideosStorageKey = "animora-custom-videos";
+
+  const readCustomVideos = () => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(customVideosStorageKey));
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
   };
+
+  const renderUrlVideos = () => {
+    if (!urlVideoList) return;
+    urlVideoList.replaceChildren();
+    const map = readCustomVideos();
+    const entries = Object.entries(map);
+    if (!entries.length) {
+      const empty = document.createElement("p");
+      empty.className = "admin-empty";
+      empty.textContent = "Henüz özel YouTube veya MP4 linki eklenmedi.";
+      urlVideoList.append(empty);
+      return;
+    }
+    const table = document.createElement("table");
+    const thead = document.createElement("thead");
+    thead.innerHTML = "<tr><th>Anime</th><th>Bölüm</th><th>Bağlantı</th><th>İşlem</th></tr>";
+    const tbody = document.createElement("tbody");
+    entries.forEach(([key, entry]) => {
+      const [slug, episode] = key.split(":");
+      const tr = document.createElement("tr");
+      const animeMeta = animoraVideoCatalog.find((a) => a.slug === slug);
+      const tdAnime = document.createElement("td");
+      tdAnime.textContent = animeMeta ? animeMeta.title : slug;
+      const tdEp = document.createElement("td");
+      tdEp.textContent = `Bölüm ${episode}`;
+      const tdUrl = document.createElement("td");
+      const link = document.createElement("a");
+      link.href = `watch.html?anime=${encodeURIComponent(slug)}&episode=${encodeURIComponent(episode)}`;
+      link.textContent = entry.label || entry.url;
+      tdUrl.append(link);
+      const tdAct = document.createElement("td");
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "text-button";
+      delBtn.textContent = "Sil";
+      delBtn.addEventListener("click", () => {
+        const current = readCustomVideos();
+        delete current[key];
+        localStorage.setItem(customVideosStorageKey, JSON.stringify(current));
+        renderUrlVideos();
+      });
+      tdAct.append(delBtn);
+      tr.append(tdAnime, tdEp, tdUrl, tdAct);
+      tbody.append(tr);
+    });
+    table.append(thead, tbody);
+    urlVideoList.append(table);
+  };
+
+  const populateVideoSelect = () => {
+    [videoAnimeSelect, urlVideoAnimeSelect].forEach((selectEl) => {
+      if (!selectEl || selectEl.options.length) return;
+      animoraVideoCatalog.forEach((anime) => {
+        const option = document.createElement("option");
+        option.value = anime.slug;
+        option.textContent = anime.title;
+        selectEl.append(option);
+      });
+    });
+    renderUrlVideos();
+  };
+
+  if (urlVideoForm) {
+    urlVideoForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const slug = urlVideoAnimeSelect?.value;
+      const episode = Math.max(1, Number.parseInt(urlVideoEpisodeInput?.value || "1", 10) || 1);
+      const url = (urlVideoInput?.value || "").trim();
+      const label = (urlVideoLabelInput?.value || "").trim();
+      if (!slug || !url) {
+        if (urlVideoStatus) {
+          urlVideoStatus.textContent = "Lütfen anime ve geçerli bir YouTube / MP4 linki gir.";
+          urlVideoStatus.hidden = false;
+        }
+        return;
+      }
+      const current = readCustomVideos();
+      current[`${slug}:${episode}`] = { url, label, updatedAt: new Date().toISOString() };
+      localStorage.setItem(customVideosStorageKey, JSON.stringify(current));
+      if (urlVideoInput) urlVideoInput.value = "";
+      if (urlVideoLabelInput) urlVideoLabelInput.value = "";
+      if (urlVideoStatus) {
+        urlVideoStatus.textContent = `${slug} — Bölüm ${episode} bağlantısı kaydedildi.`;
+        urlVideoStatus.hidden = false;
+      }
+      renderUrlVideos();
+    });
+  }
 
   const setVideoProgress = (message, tone = "info") => {
     if (!videoProgress) return;

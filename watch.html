@@ -1,12 +1,13 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="tr">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Animora anime izleme sayfası: bölüm seçimi, oynatıcı ve izleme ilerlemesi.">
     <title>Bölüm İzleme - Animora</title>
     <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/style.css?v=2">
   </head>
   <body>
     <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -16,10 +17,12 @@
         <span class="visually-hidden">Animora</span>
       </a>
       <nav class="site-nav" aria-label="Ana navigasyon">
-        <a href="index.html#featured">Keşfet</a>
-        <a href="catalog.html">Anime</a>
-        <a href="manga-catalog.html">Manga</a>
-        <a href="index.html#premium">Premium</a>
+        <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="index.html#popular-anime" data-i18n="nav.discover">Keşfet</a>
+        <a href="catalog.html" aria-current="page" data-i18n="nav.anime">Anime</a>
+        <a href="manga-catalog.html" data-i18n="nav.manga">Manga</a>
+        <a href="library.html" data-i18n="nav.library">Kütüphane</a>
+        <a href="profile.html" data-i18n="nav.profile">Profil</a>
       </nav>
     </header>
 
@@ -32,12 +35,7 @@
         <span id="watch-breadcrumb-current">Bölüm</span>
       </div>
 
-      <section id="watch-loading" class="watch-loading" aria-label="İzleme bilgileri yükleniyor" aria-busy="true">
-        <div class="watch-skeleton-player"></div>
-        <div class="watch-skeleton-list"></div>
-      </section>
-
-      <section id="watch-content" class="watch-layout" hidden>
+      <section id="watch-content" class="watch-layout">
         <div class="watch-main">
           <div class="watch-heading">
             <p id="watch-anime-genre" class="eyebrow"></p>
@@ -58,6 +56,16 @@
               <source id="watch-video-source" src="" type="video/mp4">
               Tarayıcınız video oynatmayı desteklemiyor.
             </video>
+            <iframe
+              id="watch-youtube"
+              class="watch-player watch-youtube"
+              src=""
+              title="Animora YouTube video oynatıcısı"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              hidden
+            ></iframe>
             <div id="watch-player-error" class="watch-player-error" role="alert" hidden>
               <strong>Video kaynağı kullanılamıyor.</strong>
               <p>Bu kaynak desteklenmiyor veya bağlantı açılamadı. Başka bir bölüm seçebilir veya animeye dönebilirsin.</p>
@@ -66,19 +74,22 @@
           </div>
 
           <div class="watch-controls" aria-label="Bölüm gezinme kontrolleri">
-            <button id="watch-previous" class="button button-secondary" type="button">Önceki bölüm</button>
-            <button id="watch-next" class="button button-primary" type="button">Sonraki bölüm</button>
+            <button id="watch-previous" class="button button-secondary" type="button" data-i18n="watch.prev">Önceki bölüm</button>
+            <div class="watch-source-switch" aria-label="Video kaynağı seçimi">
+              <button id="watch-mode-youtube" class="button button-secondary" type="button" hidden data-i18n="watch.youtube">YouTube</button>
+              <button id="watch-mode-local" class="button button-secondary" type="button" hidden data-i18n="watch.local">Yerel Video</button>
+              <a id="watch-open-youtube" class="button button-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="watch.openYt">YouTube'da Aç ↗</a>
+            </div>
+            <button id="watch-next" class="button button-primary" type="button" data-i18n="watch.next">Sonraki bölüm</button>
           </div>
 
           <section class="source-panel" aria-labelledby="source-title">
             <div>
               <p class="eyebrow">Kaynak bilgisi</p>
-              <h2 id="source-title">Lisanslı örnek kaynak</h2>
+              <h2 id="source-title">YouTube & Yerel Demo oynatıcı</h2>
             </div>
-            <p>
-              Bu statik demo, telif hakkı kontrolü yapılmış açık lisanslı
-              <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats" rel="noopener noreferrer" target="_blank">CC0 örnek videosunu</a>
-              örnek videosunu oynatır. Gerçek anime yayın hakları ve ilgili bölümler backend entegrasyonu ile doğrulanmalıdır.
+            <p id="watch-source-note">
+              Bu bölüm resmi YouTube kaynağı veya yerel demo video ile oynatılır.
             </p>
           </section>
         </div>
@@ -92,6 +103,10 @@
               </div>
               <span id="episode-count"></span>
             </div>
+            <label for="watch-season-select" class="season-select-label">
+              <span>Sezon</span>
+              <select id="watch-season-select" class="season-select"></select>
+            </label>
             <div id="episode-list" class="episode-list"></div>
           </section>
 
@@ -111,6 +126,16 @@
         <p id="watch-empty-copy">Anime bulunamadı veya yayınlanmamış olabilir.</p>
         <a class="button button-primary" href="catalog.html">Kataloğa dön</a>
       </section>
+      <section class="watch-related-strip" aria-labelledby="watch-related-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Hızlı geçiş</p>
+            <h2 id="watch-related-title">Diğer Popüler Animeler</h2>
+          </div>
+          <a class="section-link" href="catalog.html">Tüm katalog</a>
+        </div>
+        <div id="watch-related-grid" class="watch-related-grid"></div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -119,9 +144,13 @@
         <span class="visually-hidden">Animora</span>
       </a>
       <p>Anime ve manga keşfi için kişisel bir deneyim.</p>
+      <p class="developer-credit"><span class="dev-tag">&lt;/&gt;</span> Developed by <strong class="dev-name">Ceren Kayhan</strong></p>
     </footer>
 
     <script src="src/js/i18n.js" defer></script>
-    <script src="src/js/app.js" defer></script>
+    <script src="src/js/video-store.js" defer></script>
+    <script src="src/js/library-store.js" defer></script>
+    <script src="src/js/anime-data.js" defer></script>
+    <script src="src/js/anime-site.js" defer></script>
   </body>
 </html>

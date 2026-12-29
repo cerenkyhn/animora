@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="tr">
   <head>
     <meta charset="UTF-8">
@@ -9,7 +9,7 @@
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
     <title>Kütüphanem - Animora</title>
     <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/style.css?v=3">
   </head>
   <body>
     <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -19,11 +19,12 @@
         <span class="visually-hidden">Animora</span>
       </a>
       <nav class="site-nav" aria-label="Ana navigasyon">
-        <a href="index.html">Ana Sayfa</a>
-        <a href="catalog.html">Anime</a>
-        <a href="manga-catalog.html">Manga</a>
-        <a href="library.html" aria-current="page">Kütüphanem</a>
-        <a href="auth.html">Giriş Yap</a>
+        <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="index.html#popular-anime" data-i18n="nav.discover">Keşfet</a>
+        <a href="catalog.html" data-i18n="nav.anime">Anime</a>
+        <a href="manga-catalog.html" data-i18n="nav.manga">Manga</a>
+        <a href="library.html" aria-current="page" data-i18n="nav.library">Kütüphane</a>
+        <a href="profile.html" data-i18n="nav.profile">Profil</a>
       </nav>
     </header>
 
@@ -93,10 +94,11 @@
         <span class="visually-hidden">Animora</span>
       </a>
       <p>Kişisel anime ve manga kütüphanen.</p>
+      <p class="developer-credit"><span class="dev-tag">&lt;/&gt;</span> Developed by <strong class="dev-name">Ceren Kayhan</strong></p>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="src/js/i18n.js" defer></script>
-    <script src="src/js/app.js" defer></script>
+    <script src="src/js/library-store.js" defer></script>
+    <script src="src/js/library-site.js" defer></script>
   </body>
 </html>

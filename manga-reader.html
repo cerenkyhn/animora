@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="tr">
   <head>
     <meta charset="UTF-8">
@@ -6,7 +6,7 @@
     <meta name="description" content="Animora manga okuyucu: bölüm seçimi, sayfa gezinme ve okuma ilerlemesi.">
     <title>Manga Okuyucu - Animora</title>
     <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/style.css?v=3">
   </head>
   <body>
     <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -16,10 +16,12 @@
         <span class="visually-hidden">Animora</span>
       </a>
       <nav class="site-nav" aria-label="Ana navigasyon">
-        <a href="index.html#featured">Keşfet</a>
-        <a href="catalog.html">Anime</a>
-        <a href="manga-catalog.html" aria-current="page">Manga</a>
-        <a href="index.html#premium">Premium</a>
+        <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="index.html#popular-anime" data-i18n="nav.discover">Keşfet</a>
+        <a href="catalog.html" data-i18n="nav.anime">Anime</a>
+        <a href="manga-catalog.html" aria-current="page" data-i18n="nav.manga">Manga</a>
+        <a href="library.html" data-i18n="nav.library">Kütüphane</a>
+        <a href="profile.html" data-i18n="nav.profile">Profil</a>
       </nav>
     </header>
 
@@ -32,12 +34,7 @@
         <span id="manga-reader-breadcrumb-current">Okuyucu</span>
       </div>
 
-      <section id="manga-reader-loading" class="watch-loading" aria-label="Manga bölümü yükleniyor" aria-busy="true">
-        <div class="watch-skeleton-player"></div>
-        <div class="watch-skeleton-list"></div>
-      </section>
-
-      <section id="manga-reader-content" class="manga-reader-layout" hidden>
+      <section id="manga-reader-content" class="manga-reader-layout">
         <div class="manga-reader-main">
           <div class="manga-reader-heading">
             <p id="manga-reader-genre" class="eyebrow"></p>
@@ -63,6 +60,7 @@
 
           <div class="manga-reader-controls" aria-label="Sayfa ve bölüm gezinme kontrolleri">
             <button id="manga-page-previous" class="button button-secondary" type="button">Önceki sayfa</button>
+            <button id="manga-mode-toggle" class="button button-secondary" type="button">Webtoon Modu</button>
             <button id="manga-page-next" class="button button-primary" type="button">Sonraki sayfa</button>
           </div>
 
@@ -73,10 +71,10 @@
 
           <section class="source-panel manga-source-panel" aria-labelledby="manga-source-title">
             <div>
-              <p class="eyebrow">Görsel kullanımı</p>
-              <h2 id="manga-source-title">Orijinal demo görsel</h2>
+              <p class="eyebrow">Okuma kaynağı</p>
+              <h2 id="manga-source-title">MangaDex API & Önizleme</h2>
             </div>
-            <p>Bu fazdaki sayfalar Animora için üretilmiş yerel, telifsiz demo görselleridir. Gerçek manga görselleri lisanslı kaynakla değiştirilmeli ve yayın hakları doğrulanmalıdır.</p>
+            <p id="manga-source-note">MangaDex açık API üzerinden canlı bölüm yükleniyor...</p>
           </section>
         </div>
 
@@ -115,9 +113,12 @@
         <span class="visually-hidden">Animora</span>
       </a>
       <p>Anime ve manga keşfi için kişisel bir deneyim.</p>
+      <p class="developer-credit"><span class="dev-tag">&lt;/&gt;</span> Developed by <strong class="dev-name">Ceren Kayhan</strong></p>
     </footer>
 
     <script src="src/js/i18n.js" defer></script>
-    <script src="src/js/app.js" defer></script>
+    <script src="src/js/library-store.js" defer></script>
+    <script src="src/js/manga-data.js" defer></script>
+    <script src="src/js/manga-site.js" defer></script>
   </body>
 </html>

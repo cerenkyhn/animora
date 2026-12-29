@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="tr">
   <head>
     <meta charset="UTF-8">
@@ -9,7 +9,7 @@
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
     <title>Kullanıcı Profili - Animora</title>
     <link rel="icon" href="assets/icons/animora-favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/style.css?v=4">
   </head>
   <body>
     <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -20,9 +20,11 @@
       </a>
       <nav class="site-nav" aria-label="Ana navigasyon">
         <a href="index.html">Ana Sayfa</a>
+        <a href="index.html#popular-anime">Keşfet</a>
         <a href="catalog.html">Anime</a>
         <a href="manga-catalog.html">Manga</a>
-        <a href="auth.html" aria-current="page">Giriş Yap</a>
+        <a href="library.html">Kütüphane</a>
+        <a href="profile.html" aria-current="page">Profil</a>
       </nav>
     </header>
 
@@ -134,6 +136,7 @@
         <span class="visually-hidden">Animora</span>
       </a>
       <p>Anime ve manga keşfi için kişisel bir deneyim.</p>
+      <p class="developer-credit"><span class="dev-tag">&lt;/&gt;</span> Developed by <strong class="dev-name">Ceren Kayhan</strong></p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
